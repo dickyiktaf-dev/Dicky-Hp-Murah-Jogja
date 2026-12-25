@@ -121,7 +121,7 @@
     </button>
   </div>
 
-  <!-- Modal Pilih Varian & Warna (saat produk punya opsi) -->
+  <!-- Modal Pilih Varian & Warna -->
   <div id="optionModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
@@ -129,6 +129,7 @@
           <p id="optBrand" class="text-[10px] font-bold text-emerald-600 uppercase"></p>
           <h3 id="optName" class="font-bold text-slate-900 text-sm"></h3>
           <p id="optPrice" class="font-extrabold text-emerald-700 text-base mt-0.5"></p>
+          <p id="optStockInfo" class="text-[11px] font-semibold mt-0.5 text-slate-500"></p>
         </div>
         <button onclick="closeOptionModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
@@ -145,7 +146,11 @@
         <div id="optColorsList" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <button onclick="confirmAddToCartWithOption()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
+      <p id="optOutOfStockAlert" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+        <i class="fa-solid fa-circle-exclamation mr-1"></i> Maaf, stok untuk varian ini sedang kosong/habis dan tidak bisa dimasukkan ke keranjang.
+      </p>
+
+      <button id="btnConfirmOption" onclick="confirmAddToCartWithOption()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">
         + Masukkan Keranjang
       </button>
     </div>
@@ -492,7 +497,6 @@
     let selectedBrand = "Semua";
     let adminLoggedIn = false;
 
-    // State untuk modal pilih varian & warna
     let activeOptionProduct = null;
     let chosenVariant = "";
     let chosenColor = "";
@@ -500,6 +504,7 @@
     const rp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
     const finalPrice = (p) => (p.discount_price && p.discount_price > 0 && p.discount_price < p.price) ? Number(p.discount_price) : Number(p.price);
     const splitList = (str) => (str || "").split(",").map(s => s.trim()).filter(Boolean);
+
     const parseVariants = (str, fallbackPrice) => {
       if (!str) return [];
       const trimmed = String(str).trim();
@@ -517,7 +522,7 @@
                 normalPrice: pNormal,
                 discountPrice: pDisc,
                 price: effPrice,
-                stock: v.stock !== undefined && v.stock !== "" ? Number(v.stock) : null,
+                stock: (v.stock !== undefined && v.stock !== null && v.stock !== "") ? Math.max(0, Number(v.stock)) : null,
                 hasCustomPrice: true,
                 hasDiscount: hasDisc
               };
@@ -540,6 +545,16 @@
         };
       }).filter(v => v.label);
     };
+
+    function getEffectiveStock(p, variantLabel) {
+      if (!p) return 0;
+      const vObjs = parseVariants(p.variants, finalPrice(p));
+      if (variantLabel && vObjs.length) {
+        const found = vObjs.find(v => v.label === variantLabel);
+        if (found && found.stock !== null) return found.stock;
+      }
+      return Math.max(0, Number(p.stock || 0));
+    }
 
     function applySettingsToUI() {
       const nameParts = (settings.store_name || DEFAULT_SETTINGS.store_name).trim().split(" ");
@@ -631,38 +646,45 @@
       grid.innerHTML = filtered.map(p => {
         const hasDisc = p.discount_price && p.discount_price > 0 && p.discount_price < p.price;
         const pct = hasDisc ? Math.round(((p.price - p.discount_price) / p.price) * 100) : 0;
-        const priceNow = finalPrice(p);
         const basePrice = finalPrice(p);
         const variantObjs = parseVariants(p.variants, basePrice);
-        const variants = variantObjs.map(v => v.label);
         const hasCustomVarPrice = variantObjs.some(v => v.hasCustomPrice);
-        const minVarPrice = hasCustomVarPrice ? Math.min(...variantObjs.map(v => v.price)) : priceNow;
+        const minVarPrice = hasCustomVarPrice ? Math.min(...variantObjs.map(v => v.price)) : basePrice;
         const colors = splitList(p.colors);
+        const totalStock = Number(p.stock || 0);
+        const isOutOfStock = totalStock <= 0;
 
         return `
-          <div class="bg-white rounded-2xl border border-emerald-100 overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
+          <div class="bg-white rounded-2xl border ${isOutOfStock ? 'border-slate-200 opacity-90' : 'border-emerald-100'} overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
             <div class="relative aspect-square bg-slate-100">
-              <img src="${p.img || 'https://via.placeholder.com/400?text=HP'}" alt="${p.name}" class="w-full h-full object-cover" />
+              <img src="${p.img || 'https://via.placeholder.com/400?text=HP'}" alt="${p.name}" class="w-full h-full object-cover ${isOutOfStock ? 'grayscale-[45%]' : ''}" />
               <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${p.condition === 'Baru' ? 'bg-emerald-600 text-white' : 'bg-slate-800/90 text-white'}">${p.condition}</span>
-              ${hasDisc ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">-${pct}%</span>` : ''}
+              ${hasDisc && !isOutOfStock ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">-${pct}%</span>` : ''}
+              ${isOutOfStock ? `
+                <div class="absolute inset-0 bg-slate-900/45 flex items-center justify-center">
+                  <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold tracking-wide shadow">STOK HABIS</span>
+                </div>` : ''}
             </div>
             <div class="p-3 flex-1 flex flex-col">
               <p class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wide">${p.brand}</p>
               <h3 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5">${p.name}</h3>
               <p class="text-[10px] text-slate-500 line-clamp-1 mt-0.5">${p.spec || ''}</p>
-              ${(variants.length || colors.length) ? `
+              ${(variantObjs.length || colors.length) ? `
                 <div class="flex flex-wrap gap-1 mt-1.5">
-                  ${variants.slice(0, 2).map(v => `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-semibold border border-emerald-100">${v}</span>`).join("")}
+                  ${variantObjs.slice(0, 2).map(v => {
+                    const vEmpty = v.stock !== null && v.stock <= 0;
+                    return `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold border ${vEmpty ? 'bg-rose-50 text-rose-500 border-rose-200 line-through' : 'bg-emerald-50 text-emerald-700 border-emerald-100'}">${v.label}</span>`;
+                  }).join("")}
                   ${colors.slice(0, 2).map(c => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-semibold">${c}</span>`).join("")}
                 </div>` : ''}
               <div class="mt-auto pt-2">
                 ${hasDisc ? `<p class="text-[10px] text-slate-400 line-through">${rp(p.price)}</p>` : ''}
-                <p class="text-sm font-extrabold text-emerald-700">${hasCustomVarPrice ? `<span class="text-[10px] font-semibold text-slate-500 mr-0.5">Mulai</span>` : ''}${rp(minVarPrice)}</p>
+                <p class="text-sm font-extrabold ${isOutOfStock ? 'text-slate-500' : 'text-emerald-700'}">${hasCustomVarPrice ? `<span class="text-[10px] font-semibold text-slate-500 mr-0.5">Mulai</span>` : ''}${rp(minVarPrice)}</p>
                 <div class="flex items-center justify-between mt-2 gap-1">
-                  <span class="text-[10px] text-slate-500">Stok: ${p.stock}</span>
-                  <button ${p.stock <= 0 ? 'disabled' : ''} onclick="handleAddClick(${p.id})"
-                    class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition ${p.stock > 0 ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
-                    ${p.stock > 0 ? '+ Keranjang' : 'Habis'}
+                  <span class="text-[10px] font-semibold ${isOutOfStock ? 'text-rose-500' : 'text-slate-500'}">${isOutOfStock ? 'Stok: Kosong' : `Stok: ${totalStock}`}</span>
+                  <button ${isOutOfStock ? 'disabled' : ''} onclick="handleAddClick(${p.id})"
+                    class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition ${!isOutOfStock ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
+                    ${!isOutOfStock ? '+ Keranjang' : 'Habis'}
                   </button>
                 </div>
               </div>
@@ -681,7 +703,7 @@
 
     function handleAddClick(id) {
       const p = products.find(x => x.id === id);
-      if (!p) return;
+      if (!p || Number(p.stock || 0) <= 0) return;
       const variantObjs = parseVariants(p.variants, finalPrice(p));
       const colors = splitList(p.colors);
       if (variantObjs.length || colors.length) {
@@ -693,11 +715,11 @@
 
     function openOptionModal(p, variantObjs, colors) {
       activeOptionProduct = p;
-      chosenVariant = variantObjs.length ? variantObjs[0].label : "";
+      const firstAvail = variantObjs.find(v => v.stock === null || v.stock > 0);
+      chosenVariant = firstAvail ? firstAvail.label : (variantObjs.length ? variantObjs[0].label : "");
       chosenColor = colors[0] || "";
       document.getElementById("optBrand").textContent = p.brand;
       document.getElementById("optName").textContent = p.name;
-      document.getElementById("optPrice").textContent = rp(getChosenVariantPrice(p, chosenVariant));
 
       const vWrap = document.getElementById("optVariantsWrap");
       const cWrap = document.getElementById("optColorsWrap");
@@ -710,14 +732,36 @@
 
     function renderOptionButtons(variantObjs, colors) {
       if (!activeOptionProduct) return;
-      document.getElementById("optPrice").textContent = rp(getChosenVariantPrice(activeOptionProduct, chosenVariant));
-      document.getElementById("optVariantsList").innerHTML = variantObjs.map(v => `
-        <button type="button" onclick="chosenVariant='${v.label.replace(/'/g, "\'")}'; renderOptionButtons(parseVariants(activeOptionProduct.variants, finalPrice(activeOptionProduct)), splitList(activeOptionProduct.colors));"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${chosenVariant === v.label ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-200'}">
-          ${v.label}${v.hasCustomPrice ? ` <span class="opacity-80 font-normal">(${rp(v.price)})</span>` : ''}
-        </button>`).join("");
+      const effPrice = getChosenVariantPrice(activeOptionProduct, chosenVariant);
+      const effStock = getEffectiveStock(activeOptionProduct, chosenVariant);
+      const isOut = effStock <= 0;
+
+      document.getElementById("optPrice").textContent = rp(effPrice);
+      const stockInfo = document.getElementById("optStockInfo");
+      stockInfo.textContent = isOut ? "Stok: Habis / Kosong" : `Stok tersedia: ${effStock}`;
+      stockInfo.className = `text-[11px] font-semibold mt-0.5 ${isOut ? 'text-rose-600' : 'text-emerald-600'}`;
+
+      document.getElementById("optOutOfStockAlert").classList.toggle("hidden", !isOut);
+      const btnConfirm = document.getElementById("btnConfirmOption");
+      btnConfirm.disabled = isOut;
+      btnConfirm.textContent = isOut ? "Stok Varian Kosong" : "+ Masukkan Keranjang";
+      btnConfirm.className = `w-full py-3 rounded-xl text-sm font-bold transition ${isOut ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-emerald-700 hover:bg-emerald-800 text-white'}`;
+
+      document.getElementById("optVariantsList").innerHTML = variantObjs.map(v => {
+        const vOut = v.stock !== null && v.stock <= 0;
+        const isSelected = chosenVariant === v.label;
+        const cls = isSelected
+          ? (vOut ? 'bg-rose-600 text-white border-rose-600' : 'bg-emerald-700 text-white border-emerald-700')
+          : (vOut ? 'bg-rose-50 text-rose-400 border-rose-200' : 'bg-white text-slate-700 border-slate-200');
+        return `
+        <button type="button" onclick="chosenVariant='${v.label.replace(/'/g, "\\'")}'; renderOptionButtons(parseVariants(activeOptionProduct.variants, finalPrice(activeOptionProduct)), splitList(activeOptionProduct.colors));"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${cls}">
+          ${v.label}${v.hasCustomPrice ? ` <span class="opacity-85 font-normal">(${rp(v.price)})</span>` : ''}${vOut ? ` <span class="text-[10px] font-bold">• Habis</span>` : ''}
+        </button>`;
+      }).join("");
+
       document.getElementById("optColorsList").innerHTML = colors.map(c => `
-        <button type="button" onclick="chosenColor='${c.replace(/'/g, "\'")}'; renderOptionButtons(parseVariants(activeOptionProduct.variants, finalPrice(activeOptionProduct)), splitList(activeOptionProduct.colors));"
+        <button type="button" onclick="chosenColor='${c.replace(/'/g, "\\'")}'; renderOptionButtons(parseVariants(activeOptionProduct.variants, finalPrice(activeOptionProduct)), splitList(activeOptionProduct.colors));"
           class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${chosenColor === c ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-200'}">
           ${c}
         </button>`).join("");
@@ -730,17 +774,28 @@
 
     function confirmAddToCartWithOption() {
       if (!activeOptionProduct) return;
+      const effStock = getEffectiveStock(activeOptionProduct, chosenVariant);
+      if (effStock <= 0) {
+        alert("Maaf, stok untuk varian ini sedang kosong/habis.");
+        return;
+      }
       const price = getChosenVariantPrice(activeOptionProduct, chosenVariant);
       pushToCart(activeOptionProduct, chosenVariant, chosenColor, price);
       closeOptionModal();
     }
 
     function pushToCart(p, variant, color, price) {
+      const maxStock = getEffectiveStock(p, variant);
+      if (maxStock <= 0) {
+        alert("Maaf, stok produk/varian ini sedang kosong.");
+        return;
+      }
       const finalP = price !== undefined ? price : finalPrice(p);
       const key = `${p.id}|${variant}|${color}`;
       const existing = cart.find(c => c.key === key);
       if (existing) {
-        if (existing.qty < p.stock) existing.qty++;
+        if (existing.qty < maxStock) existing.qty++;
+        else alert(`Stok tersisa hanya ${maxStock} unit.`);
       } else {
         cart.push({
           key,
@@ -760,9 +815,13 @@
       const item = cart.find(c => c.key === key);
       if (!item) return;
       const p = products.find(x => x.id === item.id);
+      const maxStock = p ? getEffectiveStock(p, item.variant) : item.qty;
       item.qty += delta;
       if (item.qty <= 0) cart = cart.filter(c => c.key !== key);
-      else if (p && item.qty > p.stock) item.qty = p.stock;
+      else if (item.qty > maxStock) {
+        item.qty = maxStock;
+        alert(`Stok tersisa hanya ${maxStock} unit.`);
+      }
       updateCartUI();
     }
 
@@ -966,15 +1025,19 @@
         return;
       }
       wrap.innerHTML = products.map(p => {
-        const meta = [p.variants ? `Varian: ${p.variants}` : "", p.colors ? `Warna: ${p.colors}` : ""].filter(Boolean).join(" • ");
+        const vObjs = parseVariants(p.variants, finalPrice(p));
+        const vSummary = vObjs.length
+          ? vObjs.map(v => `${v.label}: ${v.stock !== null ? (v.stock > 0 ? v.stock : 'Habis') : '-'}`).join(" | ")
+          : "";
+        const isOut = Number(p.stock || 0) <= 0;
         return `
-        <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-white">
-          <img src="${p.img || 'https://via.placeholder.com/80'}" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+        <div class="flex items-center gap-3 p-2.5 rounded-xl border ${isOut ? 'border-rose-200 bg-rose-50/30' : 'border-slate-200 bg-white'}">
+          <img src="${p.img || 'https://via.placeholder.com/80'}" class="w-12 h-12 rounded-lg object-cover shrink-0 ${isOut ? 'grayscale-[45%]' : ''}" />
           <div class="flex-1 min-w-0">
             <p class="text-xs font-bold text-slate-900 truncate">${p.name}</p>
             <p class="text-[11px] text-emerald-700 font-semibold">${rp(finalPrice(p))} ${p.discount_price ? `<span class="text-slate-400 line-through">${rp(p.price)}</span>` : ''}</p>
-            <p class="text-[10px] text-slate-500">Stok: ${p.stock} • ${p.condition}</p>
-            ${meta ? `<p class="text-[9px] text-slate-400 truncate">${meta}</p>` : ''}
+            <p class="text-[10px] font-semibold ${isOut ? 'text-rose-600' : 'text-slate-500'}">${isOut ? 'Stok Total: HABIS' : `Stok Total: ${p.stock}`} • ${p.condition}</p>
+            ${vSummary ? `<p class="text-[9px] text-slate-500 truncate">${vSummary}</p>` : ''}
           </div>
           <div class="flex gap-1.5 shrink-0">
             <button onclick="editProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Edit</button>
@@ -1040,7 +1103,7 @@
           </div>
           <div>
             <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Stok</label>
-            <input type="number" min="0" data-field="stock" placeholder="1" value="${data.stock !== undefined && data.stock !== null ? data.stock : 1}"
+            <input type="number" min="0" data-field="stock" placeholder="0" value="${data.stock !== undefined && data.stock !== null ? data.stock : 1}"
                    class="w-full px-2.5 py-1.5 bg-white border border-emerald-200 rounded-xl text-xs" />
           </div>
         </div>
@@ -1055,7 +1118,7 @@
         name: r.querySelector('[data-field="name"]').value.trim(),
         price: Number(r.querySelector('[data-field="price"]').value) || 0,
         discount: Number(r.querySelector('[data-field="discount"]').value) || 0,
-        stock: Number(r.querySelector('[data-field="stock"]').value) || 0
+        stock: Math.max(0, Number(r.querySelector('[data-field="stock"]').value) || 0)
       })).filter(v => v.name && v.price > 0);
     }
 
@@ -1071,11 +1134,10 @@
 
       let priceVal = Number(document.getElementById("pPrice").value) || 0;
       let discVal = Number(document.getElementById("pDiscount").value) || 0;
-      let stockVal = Number(document.getElementById("pStock").value) || 0;
+      let stockVal = Math.max(0, Number(document.getElementById("pStock").value) || 0);
       let variantsStr = "";
 
       if (variantRows.length > 0) {
-        // Ambil harga terendah & total stok dari semua varian sebagai patokan kartu produk
         const sortedByEff = [...variantRows].sort((a, b) => {
           const ea = (a.discount > 0 && a.discount < a.price) ? a.discount : a.price;
           const eb = (b.discount > 0 && b.discount < b.price) ? b.discount : b.price;
@@ -1135,7 +1197,7 @@
       document.getElementById("pCondition").value = p.condition || "Bekas";
       document.getElementById("pPrice").value = p.price || "";
       document.getElementById("pDiscount").value = p.discount_price || "";
-      document.getElementById("pStock").value = p.stock ?? 1;
+      document.getElementById("pStock").value = p.stock ?? 0;
       document.getElementById("pSpec").value = p.spec || "";
       document.getElementById("pColors").value = p.colors || "";
       document.getElementById("pImageUrl").value = p.img || "";
@@ -1148,7 +1210,7 @@
           name: v.label,
           price: v.normalPrice,
           discount: v.discountPrice || "",
-          stock: v.stock !== null ? v.stock : 1
+          stock: v.stock !== null ? v.stock : 0
         }));
       }
       syncSinglePriceVisibility();
