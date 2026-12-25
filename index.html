@@ -355,9 +355,10 @@
                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
               </div>
               <div class="col-span-2">
-                <label class="block text-xs font-semibold mb-1">Varian RAM/Storage (pisahkan dengan koma)</label>
-                <input id="pVariants" type="text" placeholder="Contoh: 4/64GB, 8/128GB, 8/256GB"
+                <label class="block text-xs font-semibold mb-1">Varian &amp; Harga (opsional, format: Nama=Harga, pisahkan koma)</label>
+                <input id="pVariants" type="text" placeholder="Contoh: 4/64GB=1500000, 8/128GB=2000000, 8/256GB=2500000"
                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+                <p class="text-[10px] text-slate-400 mt-1">Jika tidak diberi <code>=harga</code>, otomatis pakai harga normal/diskon produk.</p>
               </div>
               <div class="col-span-2">
                 <label class="block text-xs font-semibold mb-1">Warna Produk (pisahkan dengan koma)</label>
@@ -488,6 +489,14 @@
     const rp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
     const finalPrice = (p) => (p.discount_price && p.discount_price > 0 && p.discount_price < p.price) ? Number(p.discount_price) : Number(p.price);
     const splitList = (str) => (str || "").split(",").map(s => s.trim()).filter(Boolean);
+    const parseVariants = (str, fallbackPrice) => {
+      return splitList(str).map(item => {
+        const parts = item.split("=");
+        const label = parts[0].trim();
+        const rawPrice = parts.length > 1 ? Number(parts[1].replace(/[^0-9]/g, "")) : 0;
+        return { label, price: rawPrice > 0 ? rawPrice : fallbackPrice, hasCustomPrice: rawPrice > 0 };
+      }).filter(v => v.label);
+    };
 
     function applySettingsToUI() {
       const nameParts = (settings.store_name || DEFAULT_SETTINGS.store_name).trim().split(" ");
@@ -580,7 +589,11 @@
         const hasDisc = p.discount_price && p.discount_price > 0 && p.discount_price < p.price;
         const pct = hasDisc ? Math.round(((p.price - p.discount_price) / p.price) * 100) : 0;
         const priceNow = finalPrice(p);
-        const variants = splitList(p.variants);
+        const basePrice = finalPrice(p);
+        const variantObjs = parseVariants(p.variants, basePrice);
+        const variants = variantObjs.map(v => v.label);
+        const hasCustomVarPrice = variantObjs.some(v => v.hasCustomPrice);
+        const minVarPrice = hasCustomVarPrice ? Math.min(...variantObjs.map(v => v.price)) : priceNow;
         const colors = splitList(p.colors);
 
         return `
@@ -601,7 +614,7 @@
                 </div>` : ''}
               <div class="mt-auto pt-2">
                 ${hasDisc ? `<p class="text-[10px] text-slate-400 line-through">${rp(p.price)}</p>` : ''}
-                <p class="text-sm font-extrabold text-emerald-700">${rp(priceNow)}</p>
+                <p class="text-sm font-extrabold text-emerald-700">${hasCustomVarPrice ? `<span class="text-[10px] font-semibold text-slate-500 mr-0.5">Mulai</span>` : ''}${rp(minVarPrice)}</p>
                 <div class="flex items-center justify-between mt-2 gap-1">
                   <span class="text-[10px] text-slate-500">Stok: ${p.stock}</span>
                   <button ${p.stock <= 0 ? 'disabled' : ''} onclick="handleAddClick(${p.id})"
@@ -615,43 +628,53 @@
       }).join("");
     }
 
+    function getChosenVariantPrice(p, variantLabel) {
+      const base = finalPrice(p);
+      if (!variantLabel) return base;
+      const vObjs = parseVariants(p.variants, base);
+      const found = vObjs.find(v => v.label === variantLabel);
+      return found ? found.price : base;
+    }
+
     function handleAddClick(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
-      const variants = splitList(p.variants);
+      const variantObjs = parseVariants(p.variants, finalPrice(p));
       const colors = splitList(p.colors);
-      if (variants.length || colors.length) {
-        openOptionModal(p, variants, colors);
+      if (variantObjs.length || colors.length) {
+        openOptionModal(p, variantObjs, colors);
       } else {
-        pushToCart(p, "", "");
+        pushToCart(p, "", "", finalPrice(p));
       }
     }
 
-    function openOptionModal(p, variants, colors) {
+    function openOptionModal(p, variantObjs, colors) {
       activeOptionProduct = p;
-      chosenVariant = variants[0] || "";
+      chosenVariant = variantObjs.length ? variantObjs[0].label : "";
       chosenColor = colors[0] || "";
       document.getElementById("optBrand").textContent = p.brand;
       document.getElementById("optName").textContent = p.name;
-      document.getElementById("optPrice").textContent = rp(finalPrice(p));
+      document.getElementById("optPrice").textContent = rp(getChosenVariantPrice(p, chosenVariant));
 
       const vWrap = document.getElementById("optVariantsWrap");
       const cWrap = document.getElementById("optColorsWrap");
-      vWrap.classList.toggle("hidden", !variants.length);
+      vWrap.classList.toggle("hidden", !variantObjs.length);
       cWrap.classList.toggle("hidden", !colors.length);
 
-      renderOptionButtons(variants, colors);
+      renderOptionButtons(variantObjs, colors);
       document.getElementById("optionModal").classList.remove("hidden");
     }
 
-    function renderOptionButtons(variants, colors) {
-      document.getElementById("optVariantsList").innerHTML = variants.map(v => `
-        <button type="button" onclick="chosenVariant='${v}'; renderOptionButtons(splitList(activeOptionProduct.variants), splitList(activeOptionProduct.colors));"
-          class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${chosenVariant === v ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-200'}">
-          ${v}
+    function renderOptionButtons(variantObjs, colors) {
+      if (!activeOptionProduct) return;
+      document.getElementById("optPrice").textContent = rp(getChosenVariantPrice(activeOptionProduct, chosenVariant));
+      document.getElementById("optVariantsList").innerHTML = variantObjs.map(v => `
+        <button type="button" onclick="chosenVariant='${v.label.replace(/'/g, "\'")}'; renderOptionButtons(parseVariants(activeOptionProduct.variants, finalPrice(activeOptionProduct)), splitList(activeOptionProduct.colors));"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${chosenVariant === v.label ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-200'}">
+          ${v.label}${v.hasCustomPrice ? ` <span class="opacity-80 font-normal">(${rp(v.price)})</span>` : ''}
         </button>`).join("");
       document.getElementById("optColorsList").innerHTML = colors.map(c => `
-        <button type="button" onclick="chosenColor='${c}'; renderOptionButtons(splitList(activeOptionProduct.variants), splitList(activeOptionProduct.colors));"
+        <button type="button" onclick="chosenColor='${c.replace(/'/g, "\'")}'; renderOptionButtons(parseVariants(activeOptionProduct.variants, finalPrice(activeOptionProduct)), splitList(activeOptionProduct.colors));"
           class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${chosenColor === c ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-200'}">
           ${c}
         </button>`).join("");
@@ -664,11 +687,13 @@
 
     function confirmAddToCartWithOption() {
       if (!activeOptionProduct) return;
-      pushToCart(activeOptionProduct, chosenVariant, chosenColor);
+      const price = getChosenVariantPrice(activeOptionProduct, chosenVariant);
+      pushToCart(activeOptionProduct, chosenVariant, chosenColor, price);
       closeOptionModal();
     }
 
-    function pushToCart(p, variant, color) {
+    function pushToCart(p, variant, color, price) {
+      const finalP = price !== undefined ? price : finalPrice(p);
       const key = `${p.id}|${variant}|${color}`;
       const existing = cart.find(c => c.key === key);
       if (existing) {
@@ -680,7 +705,7 @@
           name: p.name,
           variant,
           color,
-          price: finalPrice(p),
+          price: finalP,
           qty: 1,
           img: p.img
         });
