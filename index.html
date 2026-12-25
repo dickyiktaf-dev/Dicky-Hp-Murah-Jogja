@@ -633,6 +633,11 @@
           (p.variants || "").toLowerCase().includes(q) ||
           (p.colors || "").toLowerCase().includes(q);
         return matchBrand && matchText;
+      }).sort((a, b) => {
+        // Produk yang ready stock (stok > 0) tampil di atas, stok habis (0) turun ke paling bawah
+        const aOut = Number(a.stock || 0) <= 0 ? 1 : 0;
+        const bOut = Number(b.stock || 0) <= 0 ? 1 : 0;
+        return aOut - bOut;
       });
       const grid = document.getElementById("productGrid");
       const empty = document.getElementById("emptyState");
