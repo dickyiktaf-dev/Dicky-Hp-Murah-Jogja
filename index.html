@@ -38,10 +38,7 @@
              class="w-9 h-9 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center hover:bg-emerald-100 transition">
             <i class="fa-solid fa-location-dot text-sm"></i>
           </a>
-          <button onclick="openAdminModal()" title="Panel Admin"
-                  class="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-slate-100 transition">
-            <i class="fa-solid fa-lock text-xs"></i>
-          </button>
+
           <button onclick="openCart()" title="Keranjang"
                   class="relative w-10 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition shadow-sm">
             <i class="fa-solid fa-bag-shopping text-sm"></i>
@@ -263,7 +260,7 @@
         </div>
         <div>
           <h4 class="font-bold text-slate-900">Masukkan PIN Admin</h4>
-          <p class="text-xs text-slate-500">PIN default: <b>1234</b></p>
+          <p class="text-xs text-slate-500">Masukkan PIN untuk mengelola toko.</p>
         </div>
         <input id="pinInput" type="password" inputmode="numeric" placeholder="••••"
                class="w-40 mx-auto text-center tracking-widest text-lg px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400" />
@@ -757,6 +754,9 @@
     }
 
     loadDataFromSupabase();
+    if (window.location.search.includes("admin")) {
+      openAdminModal();
+    }
   </script>
 </body>
 </html>
