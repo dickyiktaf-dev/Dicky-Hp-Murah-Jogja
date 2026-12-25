@@ -27,13 +27,13 @@
             <i class="fa-solid fa-mobile-screen text-lg"></i>
           </div>
           <div class="leading-tight">
-            <h1 class="font-bold text-slate-900 text-[15px]">Dicky Hp Murah <span class="text-emerald-600">Jogja</span></h1>
-            <p class="text-[11px] text-slate-500 font-medium">Toko HP Berkualitas Jogja</p>
+            <h1 id="uiStoreName" class="font-bold text-slate-900 text-[15px]">Dicky Hp Murah <span class="text-emerald-600">Jogja</span></h1>
+            <p id="uiStoreSubtitle" class="text-[11px] text-slate-500 font-medium">Toko HP Berkualitas Jogja</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2">
-          <a href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
+          <a id="uiHeaderMaps" href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
              title="Lokasi Store"
              class="w-9 h-9 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center hover:bg-emerald-100 transition">
             <i class="fa-solid fa-location-dot text-sm"></i>
@@ -61,7 +61,7 @@
     <section class="bg-white rounded-3xl border border-emerald-100/90 p-5 shadow-sm shadow-emerald-900/5 space-y-4">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-semibold">
         <i class="fa-regular fa-circle-check"></i>
-        <span>Unit Berkualitas • Harga Bersahabat</span>
+        <span id="uiHeroBadge">Unit Berkualitas • Harga Bersahabat</span>
       </div>
 
       <div class="space-y-2">
@@ -80,11 +80,11 @@
             <i class="fa-solid fa-store text-emerald-600"></i>
             TITIK TOKO / COD
           </p>
-          <p class="text-[13px] text-slate-700 font-medium">
+          <p id="uiStoreAddress" class="text-[13px] text-slate-700 font-medium">
             Yogyakarta (Info lokasi lengkap via Google Maps)
           </p>
         </div>
-        <a href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
+        <a id="uiHeroMaps" href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
            class="w-full py-2.5 px-4 rounded-xl bg-white border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center justify-center gap-2 hover:bg-emerald-50 transition shadow-xs">
           <i class="fa-regular fa-paper-plane"></i>
           <span>Buka Google Maps</span>
@@ -176,10 +176,10 @@
           <!-- Box Info Store -->
           <div id="storeInfoBox" class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
             <div>
-              <p class="text-xs font-bold text-emerald-900">Lokasi Dicky Hp Murah Jogja</p>
+              <p id="uiCartStoreTitle" class="text-xs font-bold text-emerald-900">Lokasi Dicky Hp Murah Jogja</p>
               <p class="text-[11px] text-emerald-700">Cek unit sepuasnya langsung di store.</p>
             </div>
-            <a href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
+            <a id="uiCartMaps" href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
                class="shrink-0 px-3 py-2 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700 flex items-center gap-1.5">
               <i class="fa-solid fa-location-arrow"></i> Buka Maps
             </a>
@@ -216,7 +216,7 @@
               </label>
             </div>
             <p id="transferNote" class="hidden mt-2 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
-              <i class="fa-solid fa-circle-info mr-1"></i> Nomor rekening resmi akan dikirim oleh Admin melalui chat WhatsApp.
+              <i class="fa-solid fa-circle-info mr-1"></i> <span id="uiTransferNote">Nomor rekening resmi akan dikirim oleh Admin melalui chat WhatsApp.</span>
             </p>
           </div>
 
@@ -247,11 +247,17 @@
     <div class="bg-white w-full max-w-xl rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="font-bold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-emerald-600"></i> Panel Admin <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Supabase</span>
+          <i class="fa-solid fa-shield-halved text-emerald-600"></i> Panel Admin
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Supabase</span>
         </h3>
-        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="btnAdminLogout" onclick="logoutAdmin()" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-semibold hover:bg-rose-100">
+            Keluar
+          </button>
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <div id="adminLoginView" class="p-6 text-center space-y-4">
@@ -263,6 +269,7 @@
           <p class="text-xs text-slate-500">Masukkan PIN untuk mengelola toko.</p>
         </div>
         <input id="pinInput" type="password" inputmode="numeric" placeholder="••••"
+               onkeydown="if(event.key==='Enter') loginAdmin()"
                class="w-40 mx-auto text-center tracking-widest text-lg px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400" />
         <p id="pinError" class="hidden text-xs text-red-500 font-medium">PIN salah!</p>
         <div>
@@ -337,21 +344,79 @@
             </div>
           </form>
 
+          <!-- Tab Pengaturan Lengkap -->
           <div id="adminTabSettings" class="hidden space-y-4">
-            <div>
-              <label class="block text-xs font-semibold mb-1">Nomor WhatsApp Admin (format 62...)</label>
-              <input id="setWa" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <p class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-store text-emerald-600"></i> Identitas Toko
+              </p>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Toko</label>
+                <input id="setStoreName" type="text" placeholder="Dicky Hp Murah Jogja"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Subjudul Toko</label>
+                <input id="setStoreSubtitle" type="text" placeholder="Toko HP Berkualitas Jogja"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tagline / Badge Hero</label>
+                <input id="setHeroBadge" type="text" placeholder="Unit Berkualitas • Harga Bersahabat"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">PIN Admin</label>
-              <input id="setPin" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
+
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <p class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-address-book text-emerald-600"></i> Kontak &amp; Lokasi
+              </p>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor WhatsApp Admin (format 62...)</label>
+                <input id="setWa" type="tel" placeholder="6285156678477"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat / Info Titik Toko &amp; COD</label>
+                <input id="setStoreAddress" type="text" placeholder="Yogyakarta (Info lokasi lengkap via Google Maps)"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Link Google Maps Store</label>
+                <input id="setMapsUrl" type="url" placeholder="https://maps.app.goo.gl/..."
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Pembayaran Transfer Bank</label>
+                <textarea id="setTransferNote" rows="2" placeholder="Nomor rekening resmi akan dikirim oleh Admin melalui chat WhatsApp."
+                          class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs"></textarea>
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Link Google Maps Store (Dipatenkan)</label>
-              <input type="text" readonly value="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic"
-                     class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-600" />
+
+            <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+              <p class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-lock text-emerald-600"></i> Keamanan PIN Admin
+              </p>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">PIN Baru (kosongkan jika tidak ingin mengubah)</label>
+                <div class="relative">
+                  <input id="setNewPin" type="password" inputmode="numeric" placeholder="Minimal 4 angka"
+                         class="w-full px-3 py-2 pr-10 bg-white border border-emerald-200 rounded-xl text-sm" />
+                  <button type="button" onclick="togglePinVis('setNewPin', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Konfirmasi PIN Baru</label>
+                <input id="setConfirmPin" type="password" inputmode="numeric" placeholder="Ulangi PIN baru"
+                       class="w-full px-3 py-2 bg-white border border-emerald-200 rounded-xl text-sm" />
+              </div>
             </div>
-            <button onclick="saveSettings()" id="btnSaveSettings" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800">Simpan Pengaturan</button>
+
+            <button onclick="saveSettings()" id="btnSaveSettings" class="w-full py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 shadow-sm">
+              Simpan Semua Pengaturan
+            </button>
           </div>
         </div>
       </div>
@@ -359,14 +424,22 @@
   </div>
 
   <script>
-    // Konfigurasi Supabase Dicky Hp Murah Jogja
     const SUPABASE_URL = "https://wtjrsrutlcxpkljytiwz.supabase.co";
     const SUPABASE_KEY = "sb_publishable_kHc79Q9gWML_zJnRa_4NOQ_FyA17Nen";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const STORE_MAPS_URL = "https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic";
+    const DEFAULT_SETTINGS = {
+      wa: "6285156678477",
+      pin: "1234",
+      store_name: "Dicky Hp Murah Jogja",
+      store_subtitle: "Toko HP Berkualitas Jogja",
+      hero_badge: "Unit Berkualitas • Harga Bersahabat",
+      store_address: "Yogyakarta (Info lokasi lengkap via Google Maps)",
+      maps_url: "https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic",
+      transfer_note: "Nomor rekening resmi akan dikirim oleh Admin melalui chat WhatsApp."
+    };
 
-    let settings = { wa: "6285156678477", pin: "1234" };
+    let settings = { ...DEFAULT_SETTINGS };
     let products = [];
     let cart = [];
     let selectedBrand = "Semua";
@@ -374,6 +447,27 @@
 
     const rp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
     const finalPrice = (p) => (p.discount_price && p.discount_price > 0 && p.discount_price < p.price) ? Number(p.discount_price) : Number(p.price);
+
+    function applySettingsToUI() {
+      const nameParts = (settings.store_name || DEFAULT_SETTINGS.store_name).trim().split(" ");
+      if (nameParts.length > 1) {
+        const last = nameParts.pop();
+        document.getElementById("uiStoreName").innerHTML = `${nameParts.join(" ")} <span class="text-emerald-600">${last}</span>`;
+      } else {
+        document.getElementById("uiStoreName").textContent = settings.store_name || DEFAULT_SETTINGS.store_name;
+      }
+      document.title = settings.store_name || DEFAULT_SETTINGS.store_name;
+      document.getElementById("uiStoreSubtitle").textContent = settings.store_subtitle || DEFAULT_SETTINGS.store_subtitle;
+      document.getElementById("uiHeroBadge").textContent = settings.hero_badge || DEFAULT_SETTINGS.hero_badge;
+      document.getElementById("uiStoreAddress").textContent = settings.store_address || DEFAULT_SETTINGS.store_address;
+      document.getElementById("uiCartStoreTitle").textContent = "Lokasi " + (settings.store_name || DEFAULT_SETTINGS.store_name);
+      document.getElementById("uiTransferNote").textContent = settings.transfer_note || DEFAULT_SETTINGS.transfer_note;
+
+      const mapUrl = settings.maps_url || DEFAULT_SETTINGS.maps_url;
+      document.getElementById("uiHeaderMaps").href = mapUrl;
+      document.getElementById("uiHeroMaps").href = mapUrl;
+      document.getElementById("uiCartMaps").href = mapUrl;
+    }
 
     async function loadDataFromSupabase() {
       const loading = document.getElementById("loadingState");
@@ -385,7 +479,19 @@
         ]);
         if (prodErr) throw prodErr;
         products = prodData || [];
-        if (setData) settings = { wa: setData.wa || "6285156678477", pin: setData.pin || "1234" };
+        if (setData) {
+          settings = {
+            wa: setData.wa || DEFAULT_SETTINGS.wa,
+            pin: setData.pin || DEFAULT_SETTINGS.pin,
+            store_name: setData.store_name || DEFAULT_SETTINGS.store_name,
+            store_subtitle: setData.store_subtitle || DEFAULT_SETTINGS.store_subtitle,
+            hero_badge: setData.hero_badge || DEFAULT_SETTINGS.hero_badge,
+            store_address: setData.store_address || DEFAULT_SETTINGS.store_address,
+            maps_url: setData.maps_url || DEFAULT_SETTINGS.maps_url,
+            transfer_note: setData.transfer_note || DEFAULT_SETTINGS.transfer_note
+          };
+        }
+        applySettingsToUI();
       } catch (err) {
         console.error("Gagal memuat dari Supabase:", err);
         const empty = document.getElementById("emptyState");
@@ -556,7 +662,7 @@
       const note = document.getElementById("custNote").value.trim();
 
       let lines = [
-        `Halo Admin *Dicky Hp Murah Jogja*, saya mau pesan:`,
+        `Halo Admin *${settings.store_name || DEFAULT_SETTINGS.store_name}*, saya mau pesan:`,
         ``
       ];
       let total = 0;
@@ -572,7 +678,7 @@
       lines.push(`*Metode:* ${method}`);
       lines.push(`*Pembayaran:* ${pay}`);
       if (method === "Ambil di Store") {
-        lines.push(`*Lokasi Store:* ${STORE_MAPS_URL}`);
+        lines.push(`*Lokasi Store:* ${settings.maps_url || DEFAULT_SETTINGS.maps_url}`);
       } else if (codLoc) {
         lines.push(`*Titik COD:* ${codLoc}`);
       }
@@ -595,24 +701,41 @@
       }
     }
 
+    function togglePinVis(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isPass = inp.type === "password";
+      inp.type = isPass ? "text" : "password";
+      btn.innerHTML = isPass ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+    }
+
     // Admin Panel
     function openAdminModal() {
       document.getElementById("adminModal").classList.remove("hidden");
       if (adminLoggedIn) {
         document.getElementById("adminLoginView").classList.add("hidden");
         document.getElementById("adminDashboardView").classList.remove("hidden");
+        document.getElementById("btnAdminLogout").classList.remove("hidden");
         renderAdminList();
       }
     }
     function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
 
+    function logoutAdmin() {
+      adminLoggedIn = false;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("adminDashboardView").classList.add("hidden");
+      document.getElementById("adminLoginView").classList.remove("hidden");
+      document.getElementById("btnAdminLogout").classList.add("hidden");
+    }
+
     function loginAdmin() {
-      const pin = document.getElementById("pinInput").value;
-      if (pin === settings.pin) {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin === String(settings.pin)) {
         adminLoggedIn = true;
         document.getElementById("pinError").classList.add("hidden");
         document.getElementById("adminLoginView").classList.add("hidden");
         document.getElementById("adminDashboardView").classList.remove("hidden");
+        document.getElementById("btnAdminLogout").classList.remove("hidden");
         renderAdminList();
       } else {
         document.getElementById("pinError").classList.remove("hidden");
@@ -629,8 +752,15 @@
         btn.classList.toggle("text-slate-500", t !== tab);
       });
       if (tab === "settings") {
-        document.getElementById("setWa").value = settings.wa;
-        document.getElementById("setPin").value = settings.pin;
+        document.getElementById("setStoreName").value = settings.store_name || "";
+        document.getElementById("setStoreSubtitle").value = settings.store_subtitle || "";
+        document.getElementById("setHeroBadge").value = settings.hero_badge || "";
+        document.getElementById("setWa").value = settings.wa || "";
+        document.getElementById("setStoreAddress").value = settings.store_address || "";
+        document.getElementById("setMapsUrl").value = settings.maps_url || "";
+        document.getElementById("setTransferNote").value = settings.transfer_note || "";
+        document.getElementById("setNewPin").value = "";
+        document.getElementById("setConfirmPin").value = "";
       }
     }
 
@@ -751,21 +881,49 @@
     }
 
     async function saveSettings() {
+      const newPin = document.getElementById("setNewPin").value.trim();
+      const confirmPin = document.getElementById("setConfirmPin").value.trim();
+
+      if (newPin || confirmPin) {
+        if (newPin.length < 4) {
+          alert("PIN baru minimal 4 karakter/angka.");
+          return;
+        }
+        if (newPin !== confirmPin) {
+          alert("Konfirmasi PIN baru tidak cocok!");
+          return;
+        }
+      }
+
       const btn = document.getElementById("btnSaveSettings");
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
-      const newWa = document.getElementById("setWa").value.trim() || "6285156678477";
-      const newPin = document.getElementById("setPin").value.trim() || "1234";
+
+      const payload = {
+        id: 1,
+        wa: document.getElementById("setWa").value.trim() || DEFAULT_SETTINGS.wa,
+        pin: newPin || String(settings.pin),
+        store_name: document.getElementById("setStoreName").value.trim() || DEFAULT_SETTINGS.store_name,
+        store_subtitle: document.getElementById("setStoreSubtitle").value.trim() || DEFAULT_SETTINGS.store_subtitle,
+        hero_badge: document.getElementById("setHeroBadge").value.trim() || DEFAULT_SETTINGS.hero_badge,
+        store_address: document.getElementById("setStoreAddress").value.trim() || DEFAULT_SETTINGS.store_address,
+        maps_url: document.getElementById("setMapsUrl").value.trim() || DEFAULT_SETTINGS.maps_url,
+        transfer_note: document.getElementById("setTransferNote").value.trim() || DEFAULT_SETTINGS.transfer_note
+      };
+
       try {
-        const { error } = await sb.from("settings").upsert({ id: 1, wa: newWa, pin: newPin });
+        const { error } = await sb.from("settings").upsert(payload);
         if (error) throw error;
-        settings = { wa: newWa, pin: newPin };
-        alert("Pengaturan berhasil disimpan ke Supabase!");
+        settings = { ...payload };
+        applySettingsToUI();
+        document.getElementById("setNewPin").value = "";
+        document.getElementById("setConfirmPin").value = "";
+        alert(newPin ? "Pengaturan & PIN Admin baru berhasil disimpan!" : "Semua pengaturan berhasil disimpan ke Supabase!");
       } catch (err) {
-        alert("Gagal menyimpan pengaturan: " + err.message);
+        alert("Gagal menyimpan pengaturan: " + err.message + "\n\nPastikan SQL kolom tambahan sudah dijalankan di Supabase.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Simpan Pengaturan";
+        btn.textContent = "Simpan Semua Pengaturan";
       }
     }
 
