@@ -121,6 +121,91 @@
     </button>
   </div>
 
+  <!-- Modal Detail Produk (Full-screen ala Shopee) -->
+  <div id="productDetailModal" class="hidden fixed inset-0 z-40 bg-slate-50 flex flex-col overflow-hidden">
+    <!-- Top Floating Header -->
+    <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-100 px-3 py-2.5 flex items-center justify-between gap-2 max-w-lg w-full mx-auto">
+      <button onclick="closeProductDetail()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center transition">
+        <i class="fa-solid fa-arrow-left text-sm"></i>
+      </button>
+      <p id="detailHeaderTitle" class="text-xs font-bold text-slate-800 truncate flex-1 text-center"></p>
+      <button onclick="openCart()" class="relative w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition">
+        <i class="fa-solid fa-bag-shopping text-sm"></i>
+        <span id="detailCartCount" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="flex-1 overflow-y-auto max-w-lg w-full mx-auto pb-24">
+      <!-- Big Product Image -->
+      <div class="relative w-full aspect-square bg-white">
+        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+        <span id="detailCondBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm"></span>
+        <span id="detailDiscBadgeTop" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white shadow-sm"></span>
+        <div id="detailOutOverlay" class="hidden absolute inset-0 bg-slate-900/45 flex items-center justify-center">
+          <span class="px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-extrabold tracking-wide shadow">STOK HABIS</span>
+        </div>
+      </div>
+
+      <!-- Promo Banner Strip (ala Shopee) -->
+      <div id="detailPromoStrip" class="hidden bg-gradient-to-r from-rose-500 to-orange-500 text-white px-4 py-2 flex items-center justify-between text-xs font-bold">
+        <span><i class="fa-solid fa-bolt mr-1.5"></i>HARGA PROMO</span>
+        <span id="detailPromoPctText" class="bg-white/20 px-2 py-0.5 rounded-full text-[11px]"></span>
+      </div>
+
+      <!-- Price & Title Card -->
+      <div class="bg-white px-4 py-4 space-y-2 border-b border-slate-100">
+        <div class="flex items-end justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex items-center flex-wrap gap-2">
+              <p id="detailPrice" class="text-2xl font-extrabold text-emerald-700 leading-none"></p>
+              <span id="detailOldPrice" class="hidden text-xs text-slate-400 line-through"></span>
+            </div>
+            <p id="detailBrand" class="text-[11px] font-bold text-emerald-600 uppercase tracking-wide pt-1"></p>
+          </div>
+          <span id="detailStockBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 shrink-0"></span>
+        </div>
+        <h2 id="detailName" class="text-base font-bold text-slate-900 leading-snug"></h2>
+      </div>
+
+      <!-- Varian & Warna Preview -->
+      <div id="detailOptionsPreview" class="hidden bg-white mt-2 px-4 py-3.5 border-y border-slate-100 space-y-2.5">
+        <div id="detailVariantsWrap" class="hidden">
+          <p class="text-[11px] font-bold text-slate-600 mb-1.5">Pilihan Varian (RAM/Storage):</p>
+          <div id="detailVariantsList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="detailColorsWrap" class="hidden">
+          <p class="text-[11px] font-bold text-slate-600 mb-1.5">Pilihan Warna:</p>
+          <div id="detailColorsList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Spesifikasi / Deskripsi Card -->
+      <div class="bg-white mt-2 px-4 py-4 border-y border-slate-100 space-y-2">
+        <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-info text-emerald-600"></i> Spesifikasi &amp; Kondisi
+        </h3>
+        <p id="detailSpec" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+      </div>
+    </div>
+
+    <!-- Bottom Sticky Action Bar (ala Shopee) -->
+    <div class="fixed bottom-0 left-0 right-0 z-10 bg-white border-t border-slate-200 px-3 py-2.5">
+      <div class="max-w-lg mx-auto flex items-center gap-2">
+        <button id="detailBtnChat" onclick="chatProductWA()" class="flex flex-col items-center justify-center px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition shrink-0">
+          <i class="fa-brands fa-whatsapp text-lg leading-none"></i>
+          <span class="text-[10px] font-bold mt-0.5">Chat</span>
+        </button>
+        <button id="detailBtnCart" onclick="detailActionAdd(false)" class="flex-1 py-3 rounded-xl bg-emerald-50 border border-emerald-600 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-cart-plus"></i> + Keranjang
+        </button>
+        <button id="detailBtnBuy" onclick="detailActionAdd(true)" class="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm">
+          Beli Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Pilih Varian & Warna -->
   <div id="optionModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl">
@@ -664,7 +749,7 @@
         const isOutOfStock = totalStock <= 0;
 
         return `
-          <div class="bg-white rounded-2xl border ${isOutOfStock ? 'border-slate-200 opacity-90' : 'border-emerald-100'} overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
+          <div onclick="openProductDetail(${p.id})" class="cursor-pointer bg-white rounded-2xl border ${isOutOfStock ? 'border-slate-200 opacity-90' : 'border-emerald-100'} overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
             <div class="relative aspect-square bg-slate-100">
               <img src="${p.img || 'https://via.placeholder.com/400?text=HP'}" alt="${p.name}" class="w-full h-full object-cover ${isOutOfStock ? 'grayscale-[45%]' : ''}" />
               <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${p.condition === 'Baru' ? 'bg-emerald-600 text-white' : 'bg-slate-800/90 text-white'}">${p.condition}</span>
@@ -691,7 +776,7 @@
                 <p class="text-sm font-extrabold ${isOutOfStock ? 'text-slate-500' : 'text-emerald-700'}">${hasCustomVarPrice ? `<span class="text-[10px] font-semibold text-slate-500 mr-0.5">Mulai</span>` : ''}${rp(minVarPrice)}</p>
                 <div class="flex items-center justify-between mt-2 gap-1">
                   <span class="text-[10px] font-semibold ${isOutOfStock ? 'text-rose-500' : 'text-slate-500'}">${isOutOfStock ? 'Stok: Kosong' : `Stok: ${totalStock}`}</span>
-                  <button ${isOutOfStock ? 'disabled' : ''} onclick="handleAddClick(${p.id})"
+                  <button ${isOutOfStock ? 'disabled' : ''} onclick="event.stopPropagation(); handleAddClick(${p.id})"
                     class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition ${!isOutOfStock ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
                     ${!isOutOfStock ? '+ Keranjang' : 'Habis'}
                   </button>
@@ -700,6 +785,110 @@
             </div>
           </div>`;
       }).join("");
+    }
+
+    let activeDetailProduct = null;
+
+    function openProductDetail(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      activeDetailProduct = p;
+
+      const hasDisc = p.discount_price && p.discount_price > 0 && p.discount_price < p.price;
+      const pct = hasDisc ? Math.round(((p.price - p.discount_price) / p.price) * 100) : 0;
+      const basePrice = finalPrice(p);
+      const variantObjs = parseVariants(p.variants, basePrice);
+      const hasCustomVarPrice = variantObjs.some(v => v.hasCustomPrice);
+      const minVarPrice = hasCustomVarPrice ? Math.min(...variantObjs.map(v => v.price)) : basePrice;
+      const colors = splitList(p.colors);
+      const totalStock = Number(p.stock || 0);
+      const isOut = totalStock <= 0;
+
+      document.getElementById("detailHeaderTitle").textContent = p.name || "";
+      const imgEl = document.getElementById("detailImg");
+      imgEl.src = p.img || "https://via.placeholder.com/600?text=HP";
+      imgEl.className = `w-full h-full object-cover ${isOut ? "grayscale-[45%]" : ""}`;
+
+      const condBadge = document.getElementById("detailCondBadge");
+      condBadge.textContent = p.condition || "Bekas";
+      condBadge.className = `absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${p.condition === "Baru" ? "bg-emerald-600 text-white" : "bg-slate-800/90 text-white"}`;
+
+      const discTop = document.getElementById("detailDiscBadgeTop");
+      const promoStrip = document.getElementById("detailPromoStrip");
+      const oldPriceEl = document.getElementById("detailOldPrice");
+      if (hasDisc && !isOut) {
+        discTop.textContent = `-${pct}%`;
+        discTop.classList.remove("hidden");
+        promoStrip.classList.remove("hidden");
+        document.getElementById("detailPromoPctText").textContent = `Hemat ${pct}%`;
+        oldPriceEl.textContent = rp(p.price);
+        oldPriceEl.classList.remove("hidden");
+      } else {
+        discTop.classList.add("hidden");
+        promoStrip.classList.add("hidden");
+        oldPriceEl.classList.add("hidden");
+      }
+
+      document.getElementById("detailOutOverlay").classList.toggle("hidden", !isOut);
+      document.getElementById("detailPrice").innerHTML = `${hasCustomVarPrice ? '<span class="text-xs font-semibold text-slate-500 mr-1">Mulai</span>' : ""}${rp(minVarPrice)}`;
+      document.getElementById("detailBrand").textContent = p.brand || "";
+      document.getElementById("detailName").textContent = p.name || "";
+      document.getElementById("detailSpec").textContent = p.spec || "Tidak ada catatan spesifikasi tambahan.";
+
+      const stockBadge = document.getElementById("detailStockBadge");
+      stockBadge.textContent = isOut ? "Stok: Habis" : `Stok: ${totalStock}`;
+      stockBadge.className = `text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${isOut ? "bg-rose-50 text-rose-600" : "bg-emerald-50 text-emerald-700"}`;
+
+      const optPreview = document.getElementById("detailOptionsPreview");
+      const vWrap = document.getElementById("detailVariantsWrap");
+      const cWrap = document.getElementById("detailColorsWrap");
+      optPreview.classList.toggle("hidden", !variantObjs.length && !colors.length);
+      vWrap.classList.toggle("hidden", !variantObjs.length);
+      cWrap.classList.toggle("hidden", !colors.length);
+
+      document.getElementById("detailVariantsList").innerHTML = variantObjs.map(v => {
+        const vEmpty = v.stock !== null && v.stock <= 0;
+        return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${vEmpty ? "bg-rose-50 text-rose-400 border-rose-200 line-through" : "bg-emerald-50 text-emerald-700 border-emerald-200"}">${v.label}${v.hasCustomPrice ? ` • ${rp(v.price)}` : ""}</span>`;
+      }).join("");
+      document.getElementById("detailColorsList").innerHTML = colors.map(c => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">${c}</span>`).join("");
+
+      const btnCart = document.getElementById("detailBtnCart");
+      const btnBuy = document.getElementById("detailBtnBuy");
+      btnCart.disabled = isOut;
+      btnBuy.disabled = isOut;
+      btnCart.className = `flex-1 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${isOut ? "bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-200" : "bg-emerald-50 border border-emerald-600 text-emerald-700 hover:bg-emerald-100"}`;
+      btnBuy.className = `flex-1 py-3 rounded-xl text-xs font-bold transition shadow-sm ${isOut ? "bg-slate-300 text-slate-500 cursor-not-allowed" : "bg-emerald-700 hover:bg-emerald-800 text-white"}`;
+      btnBuy.textContent = isOut ? "Stok Habis" : "Beli Sekarang";
+
+      document.getElementById("productDetailModal").classList.remove("hidden");
+    }
+
+    function closeProductDetail() {
+      document.getElementById("productDetailModal").classList.add("hidden");
+      activeDetailProduct = null;
+    }
+
+    function detailActionAdd(openCartAfter) {
+      if (!activeDetailProduct || Number(activeDetailProduct.stock || 0) <= 0) return;
+      const p = activeDetailProduct;
+      const variantObjs = parseVariants(p.variants, finalPrice(p));
+      const colors = splitList(p.colors);
+      if (variantObjs.length || colors.length) {
+        openOptionModal(p, variantObjs, colors);
+      } else {
+        pushToCart(p, "", "", finalPrice(p));
+        if (openCartAfter) {
+          closeProductDetail();
+          openCart();
+        }
+      }
+    }
+
+    function chatProductWA() {
+      if (!activeDetailProduct) return;
+      const p = activeDetailProduct;
+      const msg = `Halo Admin *${settings.store_name || DEFAULT_SETTINGS.store_name}*, saya mau tanya produk *${p.name}* (${rp(finalPrice(p))}). Apakah unitnya masih ready?`;
+      window.open(`https://wa.me/${settings.wa}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function getChosenVariantPrice(p, variantLabel) {
@@ -860,6 +1049,11 @@
       const badge = document.getElementById("cartCount");
       badge.textContent = count;
       badge.classList.toggle("hidden", count === 0);
+      const dBadge = document.getElementById("detailCartCount");
+      if (dBadge) {
+        dBadge.textContent = count;
+        dBadge.classList.toggle("hidden", count === 0);
+      }
       document.getElementById("floatCount").textContent = count;
       document.getElementById("floatTotal").textContent = rp(total);
       document.getElementById("cartModalTotal").textContent = rp(total);
