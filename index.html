@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dicky Hp Murah Jogja — Toko HP Berkualitas Jogja</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #EFFAF4;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    /* Sembunyikan scrollbar horizontal pada filter merek */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-800 pb-24 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- ==========================================
+       HEADER STICKY + KOLOM PENCARIAN
+       ========================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-emerald-100/90 shadow-xs">
+    <div class="max-w-lg mx-auto px-4 pt-3 pb-3.5 space-y-3">
+      <!-- Baris Atas: Logo & 3 Ikon Aksi -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-600 shrink-0">
+            <i class="fa-solid fa-mobile-screen text-lg"></i>
+          </div>
+          <div class="leading-tight truncate">
+            <h1 class="font-extrabold text-slate-900 text-[15px] tracking-tight truncate">
+              Dicky Hp Murah <span class="text-emerald-600">Jogja</span>
+            </h1>
+            <p class="text-[11px] text-slate-500 font-medium">Toko HP Berkualitas Jogja</p>
+          </div>
+        </div>
+
+        <!-- 3 Ikon Bulat Kanan -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener noreferrer"
+             title="Lokasi Maps Store"
+             class="w-9 h-9 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center hover:bg-emerald-100 transition">
+            <i class="fa-solid fa-location-dot text-sm"></i>
+          </a>
+          <button type="button" onclick="openAdminModal()" title="Panel Admin"
+                  class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200/80 text-slate-600 flex items-center justify-center hover:bg-slate-200 transition">
+            <i class="fa-solid fa-lock text-xs"></i>
+          </button>
+          <button type="button" onclick="openCart()" title="Keranjang Belanja"
+                  class="relative w-10 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition shadow-sm">
+            <i class="fa-solid fa-bag-shopping text-sm"></i>
+            <span id="cartCount" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Pencarian Menyatu di Header -->
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input id="searchInput" type="text" oninput="renderProducts()" placeholder="Cari tipe HP atau merek..."
+               class="w-full pl-10 pr-4 py-2.5 bg-slate-50/80 border border-emerald-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-300 transition" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       KONTEN UTAMA
+       ========================================== -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-5">
+
+    <!-- HERO CARD PUTIH BESAR -->
+    <section class="bg-white rounded-3xl border border-emerald-100 p-5 shadow-sm shadow-emerald-900/5 space-y-4">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-semibold">
+        <i class="fa-regular fa-circle-check"></i>
+        <span>Unit Berkualitas • Harga Bersahabat</span>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-2xl font-extrabold text-slate-900 leading-tight tracking-tight">
+          Cari Smartphone Murah &amp; Bergaransi di Jogja?
+        </h2>
+        <p class="text-[13px] text-slate-600 leading-relaxed">
+          Pilih unit favoritmu, masukkan ke keranjang, lalu checkout langsung ke WhatsApp Admin. Bisa <strong class="text-slate-800">Transfer Bank</strong> atau <strong class="text-slate-800">Cash / COD</strong>.
+        </p>
+      </div>
+
+      <!-- Sub-kotak Mint: Titik Toko / COD -->
+      <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-4 space-y-3">
+        <div class="space-y-1">
+          <p class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-store text-emerald-600"></i>
+            TITIK TOKO / COD
+          </p>
+          <p class="text-[13px] text-slate-700 font-medium">
+            Yogyakarta (Info lokasi lengkap via Google Maps)
+          </p>
+        </div>
+        <a href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener noreferrer"
+           class="w-full py-2.5 px-4 rounded-xl bg-white border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center justify-center gap-2 hover:bg-emerald-600 hover:text-white transition shadow-xs">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span>Buka Google Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FILTER MEREK (PILL HORIZONTAL) -->
+    <section aria-label="Filter Merek">
+      <div id="brandFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- KATALOG PRODUK (GRID 2 KOLOM) -->
+    <section aria-label="Katalog Smartphone">
+      <div id="productGrid" class="grid grid-cols-2 gap-3"></div>
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-emerald-100">
+        <i class="fa-regular fa-face-meh text-3xl text-slate-300 mb-2"></i>
+        <p class="text-sm text-slate-500 font-medium">Produk tidak ditemukan.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FLOATING BAR KERANJANG (MOBILE)
+       ========================================== -->
+  <div id="floatingCart" class="hidden fixed bottom-4 left-4 right-4 z-20 max-w-lg mx-auto">
+    <button type="button" onclick="openCart()"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-3.5 rounded-2xl shadow-lg shadow-emerald-900/20 flex items-center justify-between transition active:scale-[0.98]">
+      <div class="flex items-center gap-2.5 text-sm font-semibold">
+        <span id="floatCount" class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold">0</span>
+        <span>Lihat Keranjang</span>
+      </div>
+      <span id="floatTotal" class="font-bold text-sm">Rp0</span>
+    </button>
+  </div>
+
+  <!-- ==========================================
+       MODAL KERANJANG & FORM CHECKOUT
+       ========================================== -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header Modal -->
+      <div class="px-5 py-4 border-b border-emerald-100 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-base">
+          <i class="fa-solid fa-bag-shopping text-emerald-600"></i> Keranjang &amp; Checkout
+        </h3>
+        <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Body Scrollable -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Daftar Item Keranjang -->
+        <div id="cartItems" class="space-y-3"></div>
+
+        <!-- Form Checkout -->
+        <div id="checkoutFormWrap" class="space-y-4 pt-3 border-t border-slate-100">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="custName" class="block text-xs font-semibold text-slate-700 mb-1">
+                Nama Pembeli <span class="text-rose-500">*</span>
+              </label>
+              <input id="custName" type="text" placeholder="Contoh: Budi"
+                     class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-xs font-semibold text-slate-700 mb-1">
+                No. WA Pembeli <span class="text-slate-400 font-normal">(opsional)</span>
+              </label>
+              <input id="custPhone" type="tel" placeholder="08xxxxxxxxxx"
+                     class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+          </div>
+
+          <!-- Metode Pengambilan -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">
+              Metode Pengambilan <span class="text-rose-500">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryMethod" value="Ambil di Store" checked onchange="toggleMethodUI()" class="peer sr-only" />
+                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center transition">
+                  <i class="fa-solid fa-store text-emerald-600 mb-1"></i>
+                  <div class="text-xs font-bold text-slate-800">Ambil di Store</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryMethod" value="COD" onchange="toggleMethodUI()" class="peer sr-only" />
+                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center transition">
+                  <i class="fa-solid fa-motorcycle text-emerald-600 mb-1"></i>
+                  <div class="text-xs font-bold text-slate-800">COD</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Box Info Store (Muncul jika Ambil di Store) -->
+          <div id="storeInfoBox" class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-emerald-900">Lokasi Dicky Hp Murah Jogja</p>
+              <p class="text-[11px] text-emerald-700">Cek unit sepuasnya langsung di store.</p>
+            </div>
+            <a href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 px-3 py-2 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700 flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-location-arrow"></i> Buka Maps
+            </a>
+          </div>
+
+          <!-- Box Titik Lokasi COD (Muncul jika COD) -->
+          <div id="codInfoBox" class="hidden space-y-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="codLocation" class="block text-xs font-semibold text-slate-700">
+              Titik Lokasi / Sharelock Maps Pembeli
+            </label>
+            <div class="flex gap-2">
+              <input id="codLocation" type="text" placeholder="Tempel link Maps atau ketik alamat COD"
+                     class="flex-1 min-w-0 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              <button type="button" onclick="getCurrentLocation()" id="btnGps"
+                      class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-crosshairs"></i> Ambil Lokasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Pilihan Pembayaran (Berlaku untuk Ambil di Store maupun COD) -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">
+              Pilihan Pembayaran <span class="text-rose-500">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Cash" checked onchange="togglePaymentUI()" class="peer sr-only" />
+                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center text-xs font-bold text-slate-800 transition">
+                  <i class="fa-solid fa-money-bill-wave text-emerald-600 mr-1"></i> Cash
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Transfer Bank" onchange="togglePaymentUI()" class="peer sr-only" />
+                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center text-xs font-bold text-slate-800 transition">
+                  <i class="fa-solid fa-building-columns text-emerald-600 mr-1"></i> Transfer Bank
+                </div>
+              </label>
+            </div>
+            <!-- Info ringkas Transfer Bank (TANPA daftar bank / nomor rekening) -->
+            <p id="transferNote" class="hidden mt-2 text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 leading-relaxed">
+              <i class="fa-solid fa-circle-info mr-1 text-emerald-600"></i>
+              Nomor rekening resmi akan dikirim oleh Admin melalui chat WhatsApp.
+            </p>
+          </div>
+
+          <!-- Catatan Tambahan -->
+          <div>
+            <label for="custNote" class="block text-xs font-semibold text-slate-700 mb-1">
+              Catatan Tambahan <span class="text-slate-400 font-normal">(opsional)</span>
+            </label>
+            <textarea id="custNote" rows="2" placeholder="Misal: Jam ambil sore, minta cek fisik/BH dulu..."
+                      class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400 resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Checkout -->
+      <div class="p-4 border-t border-emerald-100 bg-slate-50 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] text-slate-500">Total Pembayaran</p>
+          <p id="cartModalTotal" class="font-extrabold text-emerald-700 text-base">Rp0</p>
+        </div>
+        <button type="button" id="btnCheckoutWA" onclick="checkoutWhatsApp()"
+                class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-[0.98]">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Checkout WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL PANEL ADMIN (LOGIN PIN + 3 TAB)
+       ========================================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-emerald-100">
+      <!-- Header Admin -->
+      <div class="px-5 py-4 border-b border-emerald-100 bg-emerald-50/70 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2 text-sm sm:text-base">
+          <i class="fa-solid fa-shield-halved text-emerald-600"></i> Panel Admin
+        </h3>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:bg-slate-100 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- View 1: Login PIN -->
+      <div id="adminLoginView" class="p-6 text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
+          <i class="fa-solid fa-key text-xl"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900">Masukkan PIN Admin</h4>
+          <p class="text-xs text-slate-500 mt-0.5">PIN default: <b>1234</b></p>
+        </div>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="••••"
+               onkeydown="if(event.key==='Enter') loginAdmin()"
+               class="w-40 mx-auto text-center tracking-widest text-lg px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+        <p id="pinError" class="hidden text-xs text-rose-500 font-medium">PIN salah, silakan coba lagi.</p>
+        <div>
+          <button type="button" onclick="loginAdmin()" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">
+            Masuk
+          </button>
+        </div>
+      </div>
+
+      <!-- View 2: Dashboard Admin -->
+      <div id="adminDashboardView" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Tab Navigation -->
+        <div class="flex border-b border-slate-100 px-4 pt-2 gap-2 text-xs font-semibold bg-slate-50/60">
+          <button type="button" onclick="switchAdminTab('list')" id="tabBtnList"
+                  class="px-3 py-2 border-b-2 border-emerald-600 text-emerald-700 bg-white rounded-t-lg">
+            Daftar Produk
+          </button>
+          <button type="button" onclick="switchAdminTab('form')" id="tabBtnForm"
+                  class="px-3 py-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800 rounded-t-lg">
+            + Tambah / Edit
+          </button>
+          <button type="button" onclick="switchAdminTab('settings')" id="tabBtnSettings"
+                  class="px-3 py-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800 rounded-t-lg">
+            Pengaturan
+          </button>
+        </div>
+
+        <!-- Tab Body -->
+        <div class="p-5 overflow-y-auto flex-1">
+          <!-- Tab 1: Daftar Produk -->
+          <div id="adminTabList" class="space-y-3"></div>
+
+          <!-- Tab 2: Tambah / Edit Produk -->
+          <form id="productForm" onsubmit="saveProduct(event)" class="hidden space-y-3">
+            <input type="hidden" id="editId" />
+            <div class="grid grid-cols-2 gap-3">
+              <div class="col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama HP *</label>
+                <input id="pName" required type="text" placeholder="Contoh: iPhone 11 128GB iBox"
+                       class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Merek *</label>
+                <input id="pBrand" required type="text" placeholder="iPhone / Samsung / Xiaomi"
+                       class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Kondisi</label>
+                <select id="pCondition" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                  <option value="Bekas">Bekas</option>
+                  <option value="Baru">Baru</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Normal (Rp) *</label>
+                <input id="pPrice" required type="number" min="0" placeholder="5000000"
+                       class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Diskon (Opsional)</label>
+                <input id="pDiscount" type="number" min="0" placeholder="4500000"
+                       class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Stok *</label>
+                <input id="pStock" required type="number" min="0" value="1"
+                       class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Spek Singkat</label>
+                <input id="pSpec" type="text" placeholder="BH 89%, Fullset, Mulus"
+                       class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              </div>
+              <div class="col-span-2 space-y-2 p-3 rounded-xl bg-emerald-50/50 border border-emerald-100">
+                <label class="block text-xs font-semibold text-slate-700">Foto Produk (Upload dari HP atau Tempel URL)</label>
+                <input id="pImageFile" type="file" accept="image/*" onchange="handleImageUpload(event)"
+                       class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-semibold file:cursor-pointer" />
+                <input id="pImageUrl" type="text" placeholder="Atau tempel URL gambar https://..." oninput="previewUrlImage(this.value)"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+                <img id="pImagePreview" alt="Preview Foto" class="hidden h-24 w-24 object-cover rounded-xl border border-emerald-200 bg-white" />
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition">
+                Simpan Produk
+              </button>
+              <button type="button" onclick="resetProductForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm font-semibold hover:bg-slate-200 transition">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <!-- Tab 3: Pengaturan -->
+          <div id="adminTabSettings" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Admin (format 62...)</label>
+              <input id="setWa" type="text" placeholder="6285156678477"
+                     class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">PIN Admin</label>
+              <input id="setPin" type="text" placeholder="1234"
+                     class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Link Google Maps Store (Dipatenkan)</label>
+              <input type="text" readonly value="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic"
+                     class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-600" />
+            </div>
+            <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition">
+              Simpan Pengaturan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       TOAST NOTIFICATION (Pengganti alert)
+       ========================================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div id="toastBox" class="bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-semibold whitespace-nowrap">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toastText">Berhasil</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC (LOCALSTORAGE)
+       ========================================== -->
+  <script>
+    const STORE_MAPS_URL = "https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic";
+    const STORAGE_PRODUCTS = "dicky_hp_jogja_products_v1";
+    const STORAGE_SETTINGS = "dicky_hp_jogja_settings_v1";
+
+    // 4 contoh produk smartphone realistis
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: "iPhone 11 128GB iBox",
+        brand: "iPhone",
+        condition: "Bekas",
+        price: 5100000,
+        discountPrice: 4650000,
+        stock: 2,
+        spec: "BH 88% • Fullset Original",
+        img: "https://placehold.co/500x500/ecfdf5/065f46?text=iPhone+11+128GB"
+      },
+      {
+        id: 2,
+        name: "Samsung Galaxy A55 5G 8/256",
+        brand: "Samsung",
+        condition: "Baru",
+        price: 5999000,
+        discountPrice: 5499000,
+        stock: 3,
+        spec: "Garansi Resmi SEIN",
+        img: "https://placehold.co/500x500/f0fdf4/166534?text=Galaxy+A55+5G"
+      },
+      {
+        id: 3,
+        name: "Redmi Note 13 Pro 8/256",
+        brand: "Xiaomi",
+        condition: "Bekas",
+        price: 3400000,
+        discountPrice: 0,
+        stock: 1,
+        spec: "Mulus 99% • Fullset",
+        img: "https://placehold.co/500x500/f1f5f9/0f172a?text=Redmi+Note+13+Pro"
+      },
+      {
+        id: 4,
+        name: "OPPO Reno 11F 5G 8/256",
+        brand: "Oppo",
+        condition: "Baru",
+        price: 4599000,
+        discountPrice: 4249000,
+        stock: 2,
+        spec: "Garansi Resmi Indonesia",
+        img: "https://placehold.co/500x500/ecfdf5/047857?text=OPPO+Reno+11F"
+      }
+    ];
+
+    let settings = JSON.parse(localStorage.getItem(STORAGE_SETTINGS)) || {
+      wa: "6285156678477",
+      pin: "1234"
+    };
+    let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    let cart = [];
+    let selectedBrand = "Semua";
+    let adminLoggedIn = false;
+    let pendingDeleteId = null;
+    let toastTimer = null;
+
+    const formatRupiah = (num) => "Rp" + Number(num || 0).toLocaleString("id-ID");
+    const getFinalPrice = (p) =>
+      p.discountPrice && Number(p.discountPrice) > 0 && Number(p.discountPrice) < Number(p.price)
+        ? Number(p.discountPrice)
+        : Number(p.price);
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toastIcon");
+      document.getElementById("toastText").textContent = message;
+      icon.className = isError ? "fa-solid fa-circle-exclamation text-rose-400" : "fa-solid fa-circle-check text-emerald-400";
+      toast.classList.remove("opacity-0", "-translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-3");
+      }, 2400);
+    }
+
+    // Render filter merek horizontal pill
+    function renderBrandFilters() {
+      const brands = ["Semua", ...new Set(products.map(p => p.brand))];
+      document.getElementById("brandFilters").innerHTML = brands.map(b => `
+        <button type="button" onclick="selectedBrand='${b.replace(/'/g, "\\'")}'; renderBrandFilters(); renderProducts();"
+          class="shrink-0 px-5 py-2 rounded-full text-xs font-bold border transition ${
+            selectedBrand === b
+              ? "bg-emerald-700 text-white border-emerald-700 shadow-sm"
+              : "bg-white text-slate-600 border-emerald-100 hover:border-emerald-300"
+          }">
+          ${b}
+        </button>`).join("");
+    }
+
+    // Render grid katalog 2 kolom
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = products.filter(p => {
+        const matchBrand = selectedBrand === "Semua" || p.brand === selectedBrand;
+        const matchText =
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          (p.spec || "").toLowerCase().includes(q);
+        return matchBrand && matchText;
+      });
+
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(p => {
+        const hasDisc = p.discountPrice && Number(p.discountPrice) > 0 && Number(p.discountPrice) < Number(p.price);
+        const pct = hasDisc ? Math.round(((p.price - p.discountPrice) / p.price) * 100) : 0;
+        const priceNow = getFinalPrice(p);
+
+        return `
+          <article class="bg-white rounded-2xl border border-emerald-100 overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
+            <div class="relative aspect-square bg-emerald-50/40">
+              <img src="${p.img || 'https://placehold.co/400x400/ecfdf5/059669?text=HP'}" alt="${p.name}"
+                   onerror="this.src='https://placehold.co/400x400/ecfdf5/059669?text=HP'"
+                   class="w-full h-full object-cover" />
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                p.condition === "Baru" ? "bg-emerald-600 text-white" : "bg-slate-800/90 text-white"
+              }">${p.condition}</span>
+              ${hasDisc ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">-${pct}%</span>` : ""}
+            </div>
+            <div class="p-3 flex-1 flex flex-col">
+              <p class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wide">${p.brand}</p>
+              <h3 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5 leading-snug">${p.name}</h3>
+              <p class="text-[10px] text-slate-500 line-clamp-1 mt-0.5">${p.spec || ""}</p>
+              <div class="mt-auto pt-2">
+                ${hasDisc ? `<p class="text-[10px] text-slate-400 line-through">${formatRupiah(p.price)}</p>` : ""}
+                <p class="text-sm font-extrabold text-emerald-700">${formatRupiah(priceNow)}</p>
+                <div class="flex items-center justify-between mt-2 gap-1">
+                  <span class="text-[10px] text-slate-500">Stok: ${p.stock}</span>
+                  <button type="button" ${p.stock <= 0 ? "disabled" : ""} onclick="addToCart(${p.id})"
+                    class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition ${
+                      p.stock > 0
+                        ? "bg-emerald-700 text-white hover:bg-emerald-800 active:scale-95"
+                        : "bg-slate-200 text-slate-400 cursor-not-allowed"
+                    }">
+                    ${p.stock > 0 ? "+ Keranjang" : "Habis"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    // Keranjang belanja
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty >= p.stock) {
+          showToast(`Maksimal stok tersedia (${p.stock})`, true);
+          return;
+        }
+        existing.qty++;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: getFinalPrice(p), qty: 1, img: p.img });
+      }
+      updateCartUI();
+      showToast(`${p.name} ditambahkan`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      const p = products.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      } else if (p && item.qty > p.stock) {
+        item.qty = p.stock;
+        showToast(`Stok tersisa ${p.stock}`, true);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, c) => sum + c.qty, 0);
+      const total = cart.reduce((sum, c) => sum + (c.price * c.qty), 0);
+
+      const badge = document.getElementById("cartCount");
+      badge.textContent = count;
+      badge.classList.toggle("hidden", count === 0);
+
+      document.getElementById("floatCount").textContent = count;
+      document.getElementById("floatTotal").textContent = formatRupiah(total);
+      document.getElementById("cartModalTotal").textContent = formatRupiah(total);
+      document.getElementById("floatingCart").classList.toggle("hidden", count === 0);
+
+      const list = document.getElementById("cartItems");
+      const formWrap = document.getElementById("checkoutFormWrap");
+      const btnWA = document.getElementById("btnCheckoutWA");
+
+      if (!cart.length) {
+        list.innerHTML = `<p class="text-center text-sm text-slate-400 py-8">Keranjang masih kosong.</p>`;
+        formWrap.classList.add("hidden");
+        btnWA.disabled = true;
+        btnWA.classList.add("opacity-50", "cursor-not-allowed");
+        return;
+      }
+
+      formWrap.classList.remove("hidden");
+      btnWA.disabled = false;
+      btnWA.classList.remove("opacity-50", "cursor-not-allowed");
+
+      list.innerHTML = cart.map(c => `
+        <div class="flex items-center gap-3 p-2.5 rounded-xl border border-emerald-100 bg-emerald-50/30">
+          <img src="${c.img || 'https://placehold.co/100x100/ecfdf5/059669?text=HP'}" alt="${c.name}" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-white" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-slate-800 truncate">${c.name}</p>
+            <p class="text-xs font-semibold text-emerald-700">${formatRupiah(c.price)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="changeQty(${c.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold">-</button>
+            <span class="w-5 text-center text-xs font-bold">${c.qty}</span>
+            <button type="button" onclick="changeQty(${c.id}, 1)" class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-bold">+</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function openCart() {
+      document.getElementById("cartModal").classList.remove("hidden");
+      updateCartUI();
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").classList.add("hidden");
+    }
+
+    // Toggle Ambil di Store vs COD
+    function toggleMethodUI() {
+      const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      document.getElementById("storeInfoBox").classList.toggle("hidden", method !== "Ambil di Store");
+      document.getElementById("codInfoBox").classList.toggle("hidden", method !== "COD");
+    }
+
+    // Toggle Cash vs Transfer Bank
+    function togglePaymentUI() {
+      const pay = document.querySelector('input[name="paymentMethod"]:checked').value;
+      document.getElementById("transferNote").classList.toggle("hidden", pay !== "Transfer Bank");
+    }
+
+    // Geolocation API: Ambil Lokasi GPS otomatis
+    function getCurrentLocation() {
+      const btn = document.getElementById("btnGps");
+      if (!navigator.geolocation) {
+        showToast("Browser tidak mendukung GPS", true);
+        return;
+      }
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mencari...`;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          document.getElementById("codLocation").value = `https://www.google.com/maps?q=${lat},${lng}`;
+          btn.innerHTML = `<i class="fa-solid fa-check"></i> OK`;
+          showToast("Titik lokasi berhasil diambil!");
+        },
+        () => {
+          btn.innerHTML = `<i class="fa-solid fa-crosshairs"></i> Ambil Lokasi`;
+          showToast("Gagal mengambil lokasi. Aktifkan izin GPS.", true);
+        }
+      );
+    }
+
+    // Checkout ke WhatsApp Admin
+    function checkoutWhatsApp() {
+      if (!cart.length) return;
+      const name = document.getElementById("custName").value.trim();
+      if (!name) {
+        showToast("Silakan isi Nama Pembeli terlebih dahulu!", true);
+        document.getElementById("custName").focus();
+        return;
+      }
+
+      const phone = document.getElementById("custPhone").value.trim();
+      const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      const pay = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const codLoc = document.getElementById("codLocation").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+
+      let total = 0;
+      const lines = [
+        `Halo Admin *Dicky Hp Murah Jogja*, saya mau pesan:`,
+        ``
+      ];
+
+      cart.forEach((c, i) => {
+        const sub = c.price * c.qty;
+        total += sub;
+        lines.push(`${i + 1}. ${c.name} (${c.qty}x) - ${formatRupiah(sub)}`);
+      });
+
+      lines.push(``);
+      lines.push(`*Total: ${formatRupiah(total)}*`);
+      lines.push(`*Nama:* ${name}`);
+      if (phone) lines.push(`*No. WA:* ${phone}`);
+      lines.push(`*Metode:* ${method}`);
+      lines.push(`*Pembayaran:* ${pay}`);
+
+      if (method === "Ambil di Store") {
+        lines.push(`*Lokasi Store:* ${STORE_MAPS_URL}`);
+      } else if (codLoc) {
+        lines.push(`*Titik COD:* ${codLoc}`);
+      }
+      if (note) lines.push(`*Catatan:* ${note}`);
+
+      const waNumber = (settings.wa || "6285156678477").replace(/\D/g, "");
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+      showToast("Membuka WhatsApp Admin...");
+    }
+
+    // ==========================================
+    // PANEL ADMIN
+    // ==========================================
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.remove("hidden");
+      if (adminLoggedIn) {
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminDashboardView").classList.remove("hidden");
+        renderAdminList();
+      } else {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinError").classList.add("hidden");
+        setTimeout(() => document.getElementById("pinInput").focus(), 100);
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+      pendingDeleteId = null;
+    }
+
+    function loginAdmin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin === (settings.pin || "1234")) {
+        adminLoggedIn = true;
+        document.getElementById("pinError").classList.add("hidden");
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminDashboardView").classList.remove("hidden");
+        renderAdminList();
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = { list: "List", form: "Form", settings: "Settings" };
+      Object.keys(tabs).forEach(t => {
+        const isActive = t === tab;
+        document.getElementById("adminTab" + tabs[t]).classList.toggle("hidden", !isActive);
+        const btn = document.getElementById("tabBtn" + tabs[t]);
+        btn.classList.toggle("border-emerald-600", isActive);
+        btn.classList.toggle("text-emerald-700", isActive);
+        btn.classList.toggle("bg-white", isActive);
+        btn.classList.toggle("border-transparent", !isActive);
+        btn.classList.toggle("text-slate-500", !isActive);
+      });
+      if (tab === "settings") {
+        document.getElementById("setWa").value = settings.wa;
+        document.getElementById("setPin").value = settings.pin;
+      }
+    }
+
+    function renderAdminList() {
+      const container = document.getElementById("adminTabList");
+      if (!products.length) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Belum ada produk. Tambahkan melalui tab + Tambah / Edit.</p>`;
+        return;
+      }
+
+      container.innerHTML = products.map(p => {
+        const isConfirming = pendingDeleteId === p.id;
+        return `
+          <div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-white">
+            <img src="${p.img || 'https://placehold.co/80x80/ecfdf5/059669?text=HP'}" alt="${p.name}" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-emerald-50" />
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold text-slate-900 truncate">${p.name}</p>
+              <p class="text-[11px] text-emerald-700 font-semibold">
+                ${formatRupiah(getFinalPrice(p))}
+                ${p.discountPrice > 0 && p.discountPrice < p.price ? `<span class="text-slate-400 line-through font-normal ml-1">${formatRupiah(p.price)}</span>` : ""}
+              </p>
+              <p class="text-[10px] text-slate-500">Stok: ${p.stock} • ${p.condition}</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="editProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">
+                Edit
+              </button>
+              <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg ${
+                isConfirming ? "bg-rose-600 text-white" : "bg-rose-50 text-rose-600 hover:bg-rose-100"
+              } text-xs font-semibold transition">
+                ${isConfirming ? "Yakin?" : "Hapus"}
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // Kompresi foto upload ke base64 via Canvas
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const max = 600;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+          document.getElementById("pImageUrl").value = dataUrl;
+          const prev = document.getElementById("pImagePreview");
+          prev.src = dataUrl;
+          prev.classList.remove("hidden");
+          showToast("Foto dikompresi & siap disimpan");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewUrlImage(val) {
+      const prev = document.getElementById("pImagePreview");
+      if (val.trim()) {
+        prev.src = val.trim();
+        prev.classList.remove("hidden");
+      } else {
+        prev.classList.add("hidden");
+      }
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("editId").value;
+      const price = Number(document.getElementById("pPrice").value) || 0;
+      const rawDiscount = Number(document.getElementById("pDiscount").value) || 0;
+      const discountPrice = (rawDiscount > 0 && rawDiscount < price) ? rawDiscount : 0;
+
+      const item = {
+        id: idVal ? Number(idVal) : Date.now(),
+        name: document.getElementById("pName").value.trim(),
+        brand: document.getElementById("pBrand").value.trim(),
+        condition: document.getElementById("pCondition").value,
+        price,
+        discountPrice,
+        stock: Number(document.getElementById("pStock").value) || 0,
+        spec: document.getElementById("pSpec").value.trim(),
+        img: document.getElementById("pImageUrl").value.trim() || `https://placehold.co/500x500/ecfdf5/059669?text=${encodeURIComponent(document.getElementById("pName").value.trim().slice(0, 14))}`
+      };
+
+      if (idVal) {
+        const idx = products.findIndex(p => p.id === item.id);
+        if (idx > -1) products[idx] = item;
+        showToast("Produk berhasil diperbarui");
+      } else {
+        products.unshift(item);
+        showToast("Produk baru ditambahkan");
+      }
+
+      try {
+        localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      } catch (err) {
+        showToast("Penyimpanan penuh! Gunakan foto lebih kecil/URL", true);
+      }
+
+      resetProductForm();
+      renderBrandFilters();
+      renderProducts();
+      renderAdminList();
+      switchAdminTab("list");
+    }
+
+    function editProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      pendingDeleteId = null;
+      document.getElementById("editId").value = p.id;
+      document.getElementById("pName").value = p.name;
+      document.getElementById("pBrand").value = p.brand;
+      document.getElementById("pCondition").value = p.condition;
+      document.getElementById("pPrice").value = p.price;
+      document.getElementById("pDiscount").value = p.discountPrice > 0 ? p.discountPrice : "";
+      document.getElementById("pStock").value = p.stock;
+      document.getElementById("pSpec").value = p.spec || "";
+      document.getElementById("pImageUrl").value = p.img || "";
+      const prev = document.getElementById("pImagePreview");
+      if (p.img) {
+        prev.src = p.img;
+        prev.classList.remove("hidden");
+      } else {
+        prev.classList.add("hidden");
+      }
+      switchAdminTab("form");
+    }
+
+    function deleteProduct(id) {
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        renderAdminList();
+        return;
+      }
+      pendingDeleteId = null;
+      products = products.filter(p => p.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      renderBrandFilters();
+      renderProducts();
+      renderAdminList();
+      updateCartUI();
+      showToast("Produk dihapus");
+    }
+
+    function resetProductForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("pImagePreview").classList.add("hidden");
+    }
+
+    function saveSettings() {
+      const rawWa = document.getElementById("setWa").value.replace(/\D/g, "");
+      const newPin = document.getElementById("setPin").value.trim();
+      settings.wa = rawWa ? (rawWa.startsWith("0") ? "62" + rawWa.slice(1) : rawWa) : "6285156678477";
+      settings.pin = newPin.length >= 4 ? newPin : "1234";
+      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+      showToast("Pengaturan berhasil disimpan!");
+    }
+
+    // Inisialisasi aplikasi
+    renderBrandFilters();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
