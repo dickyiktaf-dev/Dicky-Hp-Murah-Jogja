@@ -128,7 +128,11 @@
         <div>
           <p id="optBrand" class="text-[10px] font-bold text-emerald-600 uppercase"></p>
           <h3 id="optName" class="font-bold text-slate-900 text-sm"></h3>
-          <p id="optPrice" class="font-extrabold text-emerald-700 text-base mt-0.5"></p>
+          <div id="optPriceWrap" class="flex items-center flex-wrap gap-2 mt-0.5">
+            <p id="optPrice" class="font-extrabold text-emerald-700 text-base"></p>
+            <span id="optOldPrice" class="hidden text-xs text-slate-400 line-through"></span>
+            <span id="optDiscountBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white"></span>
+          </div>
           <p id="optStockInfo" class="text-[11px] font-semibold mt-0.5 text-slate-500"></p>
         </div>
         <button onclick="closeOptionModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
@@ -737,11 +741,31 @@
 
     function renderOptionButtons(variantObjs, colors) {
       if (!activeOptionProduct) return;
-      const effPrice = getChosenVariantPrice(activeOptionProduct, chosenVariant);
+      const chosenObj = variantObjs.find(v => v.label === chosenVariant);
+      const effPrice = chosenObj ? chosenObj.price : getChosenVariantPrice(activeOptionProduct, chosenVariant);
       const effStock = getEffectiveStock(activeOptionProduct, chosenVariant);
       const isOut = effStock <= 0;
 
+      let normalPrice = Number(activeOptionProduct.price || 0);
+      let hasDisc = activeOptionProduct.discount_price && activeOptionProduct.discount_price > 0 && activeOptionProduct.discount_price < activeOptionProduct.price;
+      if (chosenObj) {
+        normalPrice = chosenObj.normalPrice;
+        hasDisc = chosenObj.hasDiscount;
+      }
+
       document.getElementById("optPrice").textContent = rp(effPrice);
+      const oldPriceEl = document.getElementById("optOldPrice");
+      const discBadgeEl = document.getElementById("optDiscountBadge");
+      if (hasDisc && normalPrice > effPrice) {
+        const pct = Math.round(((normalPrice - effPrice) / normalPrice) * 100);
+        oldPriceEl.textContent = rp(normalPrice);
+        oldPriceEl.classList.remove("hidden");
+        discBadgeEl.textContent = `-${pct}%`;
+        discBadgeEl.classList.remove("hidden");
+      } else {
+        oldPriceEl.classList.add("hidden");
+        discBadgeEl.classList.add("hidden");
+      }
       const stockInfo = document.getElementById("optStockInfo");
       stockInfo.textContent = isOut ? "Stok: Habis / Kosong" : `Stok tersedia: ${effStock}`;
       stockInfo.className = `text-[11px] font-semibold mt-0.5 ${isOut ? 'text-rose-600' : 'text-emerald-600'}`;
