@@ -122,6 +122,51 @@
         <p class="text-sm text-slate-500">Produk tidak ditemukan.</p>
       </div>
     </section>
+
+    <!-- FAQ & Info Order (Accordion) -->
+    <section class="pt-2 space-y-2.5">
+      <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-1.5 px-1">
+        <i class="fa-regular fa-circle-question text-emerald-600"></i> Info Order &amp; FAQ Singkat
+      </h3>
+
+      <div class="space-y-2">
+        <details class="group bg-white rounded-2xl border border-emerald-100 overflow-hidden shadow-xs">
+          <summary class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between text-xs font-bold text-slate-800 select-none">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-cart-shopping text-emerald-600"></i> Cara Order</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-[11px] transition group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-3.5 text-xs text-slate-600 leading-relaxed space-y-1 border-t border-slate-50 pt-2.5">
+            <p>1. Pilih HP yang diinginkan, klik <strong>Beli Sekarang</strong> (atau <strong>+ Keranjang</strong> jika pesan lebih dari 1 unit).</p>
+            <p>2. Pilih varian/warna bila tersedia, lalu isi <strong>Nama Pembeli</strong> dan metode pengambilan.</p>
+            <p>3. Klik <strong>Checkout WhatsApp</strong> untuk mengirim pesanan langsung ke Admin.</p>
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-emerald-100 overflow-hidden shadow-xs">
+          <summary class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between text-xs font-bold text-slate-800 select-none">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-motorcycle text-emerald-600"></i> Aturan COD Area Jogja</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-[11px] transition group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-3.5 text-xs text-slate-600 leading-relaxed space-y-1 border-t border-slate-50 pt-2.5">
+            <p>• Pada halaman order, pilih <strong>COD</strong> lalu klik tombol <strong>Ambil Lokasi</strong> dan tekan <strong>Izinkan / Allow</strong> pada browser agar titik Maps otomatis terisi.</p>
+            <p>• Unit bisa dicek sepuasnya saat ketemuan sebelum pembayaran (Cash / Transfer Bank).</p>
+            <p>• Jadwal &amp; titik temu COD disepakati bersama Admin lewat WhatsApp.</p>
+          </div>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-emerald-100 overflow-hidden shadow-xs">
+          <summary class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between text-xs font-bold text-slate-800 select-none">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Ketentuan Garansi</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-[11px] transition group-open:rotate-180"></i>
+          </summary>
+          <div class="px-4 pb-3.5 text-xs text-slate-600 leading-relaxed space-y-1 border-t border-slate-50 pt-2.5">
+            <p>• <strong>Unit Baru:</strong> Mengikuti garansi resmi pabrikan sesuai merek.</p>
+            <p>• <strong>Unit Bekas:</strong> Unit sudah dicek fungsi sebelum dijual; silakan tanyakan detail garansi toko &amp; kondisi fisik/baterai langsung via WhatsApp Admin.</p>
+            <p>• Garansi tidak berlaku akibat human error (jatuh, terkena air, modifikasi software).</p>
+          </div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <!-- Floating Bar Keranjang -->
@@ -336,6 +381,9 @@
                 <i class="fa-solid fa-crosshairs"></i> Ambil Lokasi
               </button>
             </div>
+            <p class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-lg px-2.5 py-1.5 leading-snug">
+              <i class="fa-solid fa-circle-info mr-1"></i> Untuk COD, klik <strong>Ambil Lokasi</strong> lalu tekan <strong>Izinkan / Allow</strong> saat browser meminta izin lokasi.
+            </p>
           </div>
 
           <div>
@@ -626,6 +674,7 @@
     let activeOptionProduct = null;
     let chosenVariant = "";
     let chosenColor = "";
+    let isDirectBuy = false;
 
     const rp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
     const finalPrice = (p) => (p.discount_price && p.discount_price > 0 && p.discount_price < p.price) ? Number(p.discount_price) : Number(p.price);
@@ -978,7 +1027,7 @@
       const variantObjs = parseVariants(p.variants, finalPrice(p));
       const colors = splitList(p.colors);
       if (variantObjs.length || colors.length) {
-        openOptionModal(p, variantObjs, colors);
+        openOptionModal(p, variantObjs, colors, openCartAfter);
       } else {
         pushToCart(p, "", "", finalPrice(p));
         if (openCartAfter) {
@@ -1015,8 +1064,9 @@
       }
     }
 
-    function openOptionModal(p, variantObjs, colors) {
+    function openOptionModal(p, variantObjs, colors, directBuy = false) {
       activeOptionProduct = p;
+      isDirectBuy = directBuy;
       const firstAvail = variantObjs.find(v => v.stock === null || v.stock > 0);
       chosenVariant = firstAvail ? firstAvail.label : (variantObjs.length ? variantObjs[0].label : "");
       chosenColor = colors[0] || "";
@@ -1066,7 +1116,7 @@
       document.getElementById("optOutOfStockAlert").classList.toggle("hidden", !isOut);
       const btnConfirm = document.getElementById("btnConfirmOption");
       btnConfirm.disabled = isOut;
-      btnConfirm.textContent = isOut ? "Stok Varian Kosong" : "+ Masukkan Keranjang";
+      btnConfirm.textContent = isOut ? "Stok Varian Kosong" : (isDirectBuy ? "Lanjut ke Order" : "+ Masukkan Keranjang");
       btnConfirm.className = `w-full py-3 rounded-xl text-sm font-bold transition ${isOut ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-emerald-700 hover:bg-emerald-800 text-white'}`;
 
       document.getElementById("optVariantsList").innerHTML = variantObjs.map(v => {
@@ -1092,6 +1142,7 @@
     function closeOptionModal() {
       document.getElementById("optionModal").classList.add("hidden");
       activeOptionProduct = null;
+      isDirectBuy = false;
     }
 
     function confirmAddToCartWithOption() {
@@ -1102,8 +1153,13 @@
         return;
       }
       const price = getChosenVariantPrice(activeOptionProduct, chosenVariant);
+      const goOrder = isDirectBuy;
       pushToCart(activeOptionProduct, chosenVariant, chosenColor, price);
       closeOptionModal();
+      if (goOrder) {
+        closeProductDetail();
+        openCart();
+      }
     }
 
     function pushToCart(p, variant, color, price) {
