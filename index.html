@@ -467,14 +467,30 @@
 
       <div id="adminDashboardView" class="hidden flex-1 flex flex-col overflow-hidden">
         <div class="flex border-b border-slate-100 px-4 pt-2 gap-2 text-xs font-semibold">
-          <button onclick="switchAdminTab('list')" id="tabBtnList" class="px-3 py-2 border-b-2 border-emerald-600 text-emerald-700">Daftar Produk</button>
-          <button onclick="switchAdminTab('form')" id="tabBtnForm" class="px-3 py-2 border-b-2 border-transparent text-slate-500">+ Tambah / Edit</button>
-          <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-3 py-2 border-b-2 border-transparent text-slate-500">Pengaturan</button>
+          <button onclick="switchAdminTab('list')" id="tabBtnList" class="px-2.5 py-2 border-b-2 border-emerald-600 text-emerald-700 shrink-0">Produk</button>
+          <button onclick="switchAdminTab('form')" id="tabBtnForm" class="px-2.5 py-2 border-b-2 border-transparent text-slate-500 shrink-0">+ Tambah</button>
+          <button onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-2.5 py-2 border-b-2 border-transparent text-slate-500 shrink-0 flex items-center gap-1">
+            Pesanan <span id="pendingOrderBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-bold">0</span>
+          </button>
+          <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-2.5 py-2 border-b-2 border-transparent text-slate-500 shrink-0">Pengaturan</button>
         </div>
 
         <div class="p-5 overflow-y-auto flex-1">
           <!-- Tab Daftar Produk -->
           <div id="adminTabList" class="space-y-3"></div>
+
+          <!-- Tab Pesanan & Riwayat Terjual -->
+          <div id="adminTabOrders" class="hidden space-y-3">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="orderFilter='pending'; renderOrdersList();" id="btnOrderPending"
+                      class="flex-1 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white transition">Menunggu</button>
+              <button type="button" onclick="orderFilter='completed'; renderOrdersList();" id="btnOrderCompleted"
+                      class="flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition">Riwayat Terjual</button>
+              <button type="button" onclick="orderFilter='cancelled'; renderOrdersList();" id="btnOrderCancelled"
+                      class="flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition">Batal</button>
+            </div>
+            <div id="adminOrdersList" class="space-y-2.5"></div>
+          </div>
 
           <!-- Tab Form Produk (dengan Varian & Warna) -->
           <form id="productForm" onsubmit="saveProduct(event)" class="hidden space-y-3">
@@ -667,6 +683,8 @@
 
     let settings = { ...DEFAULT_SETTINGS };
     let products = [];
+    let orders = [];
+    let orderFilter = "pending";
     let cart = [];
     let selectedBrand = "Semua";
     let adminLoggedIn = false;
@@ -875,7 +893,7 @@
                 ${hasDisc ? `<p class="text-[10px] text-slate-400 line-through">${rp(p.price)}</p>` : ''}
                 <p class="text-sm font-extrabold ${isOutOfStock ? 'text-slate-500' : 'text-emerald-700'}">${hasCustomVarPrice ? `<span class="text-[10px] font-semibold text-slate-500 mr-0.5">Mulai</span>` : ''}${rp(minVarPrice)}</p>
                 <div class="flex items-center justify-between mt-2 gap-1">
-                  <span class="text-[10px] font-semibold ${isOutOfStock ? 'text-rose-500' : 'text-slate-500'}">${isOutOfStock ? 'Stok: Kosong' : `Stok: ${totalStock}`}</span>
+                  <span class="text-[10px] font-semibold ${isOutOfStock ? 'text-rose-500' : 'text-slate-500'}">${isOutOfStock ? 'Stok: Kosong' : `Stok: ${totalStock}`}${Number(p.sold_count || 0) > 0 ? ` • Terjual ${p.sold_count}` : ''}</span>
                   <button ${isOutOfStock ? 'disabled' : ''} onclick="event.stopPropagation(); handleAddClick(${p.id})"
                     class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition ${!isOutOfStock ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
                     ${!isOutOfStock ? '+ Keranjang' : 'Habis'}
@@ -955,7 +973,8 @@
       document.getElementById("detailSpec").textContent = p.spec || "Tidak ada catatan spesifikasi tambahan.";
 
       const stockBadge = document.getElementById("detailStockBadge");
-      stockBadge.textContent = isOut ? "Stok: Habis" : `Stok: ${totalStock}`;
+      const soldTxt = Number(p.sold_count || 0) > 0 ? ` • Terjual ${p.sold_count}` : "";
+      stockBadge.textContent = (isOut ? "Stok: Habis" : `Stok: ${totalStock}`) + soldTxt;
       stockBadge.className = `text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${isOut ? "bg-rose-50 text-rose-600" : "bg-emerald-50 text-emerald-700"}`;
 
       const optPreview = document.getElementById("detailOptionsPreview");
@@ -1286,7 +1305,7 @@
       );
     }
 
-    function checkoutWhatsApp() {
+    async function checkoutWhatsApp() {
       if (!cart.length) return;
       const name = document.getElementById("custName").value.trim();
       if (!name) { alert("Silakan isi Nama Pembeli terlebih dahulu."); return; }
@@ -1296,14 +1315,35 @@
       const codLoc = document.getElementById("codLocation").value.trim();
       const note = document.getElementById("custNote").value.trim();
 
+      const total = cart.reduce((s, c) => s + (c.price * c.qty), 0);
+      const orderCode = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+
+      // Simpan pesanan ke Supabase (status pending, stok belum dipotong)
+      const orderPayload = {
+        order_code: orderCode,
+        customer_name: name,
+        customer_phone: phone,
+        delivery_method: method,
+        payment_method: pay,
+        cod_location: codLoc,
+        note: note,
+        items: cart.map(c => ({ id: c.id, name: c.name, variant: c.variant, color: c.color, price: c.price, qty: c.qty })),
+        total: total,
+        status: "pending"
+      };
+      try {
+        await sb.from("orders").insert([orderPayload]);
+      } catch (err) {
+        console.warn("Gagal menyimpan pesanan ke tabel orders:", err);
+      }
+
       let lines = [
         `Halo Admin *${settings.store_name || DEFAULT_SETTINGS.store_name}*, saya mau pesan:`,
+        `*Kode Pesanan:* #${orderCode}`,
         ``
       ];
-      let total = 0;
       cart.forEach((c, i) => {
         const sub = c.price * c.qty;
-        total += sub;
         const meta = [c.variant, c.color].filter(Boolean).join(", ");
         lines.push(`${i + 1}. ${c.name}${meta ? ` [${meta}]` : ''} (${c.qty}x) - ${rp(sub)}`);
       });
@@ -1322,6 +1362,111 @@
 
       const url = `https://wa.me/${settings.wa}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
+    }
+
+    async function loadOrders() {
+      const wrap = document.getElementById("adminOrdersList");
+      if (wrap) wrap.innerHTML = `<p class="text-center text-xs text-slate-400 py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Memuat pesanan...</p>`;
+      try {
+        const { data, error } = await sb.from("orders").select("*").order("created_at", { ascending: false });
+        if (error) throw error;
+        orders = data || [];
+        const pendingCount = orders.filter(o => o.status === "pending").length;
+        const badge = document.getElementById("pendingOrderBadge");
+        if (badge) {
+          badge.textContent = pendingCount;
+          badge.classList.toggle("hidden", pendingCount === 0);
+        }
+        renderOrdersList();
+      } catch (err) {
+        if (wrap) wrap.innerHTML = `<p class="text-center text-xs text-rose-500 py-6">Tabel orders belum tersedia di Supabase. Jalankan SQL terlebih dahulu.</p>`;
+      }
+    }
+
+    function renderOrdersList() {
+      ["Pending", "Completed", "Cancelled"].forEach(st => {
+        const b = document.getElementById("btnOrder" + st);
+        if (!b) return;
+        const active = orderFilter === st.toLowerCase();
+        b.className = `flex-1 py-2 rounded-xl text-xs font-bold transition ${active ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-600"}`;
+      });
+      const wrap = document.getElementById("adminOrdersList");
+      const filtered = orders.filter(o => o.status === orderFilter);
+      if (!filtered.length) {
+        wrap.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Belum ada data pada status ini.</p>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(o => {
+        const items = Array.isArray(o.items) ? o.items : [];
+        const dateStr = o.created_at ? new Date(o.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "";
+        return `
+        <div class="p-3 rounded-2xl border border-slate-200 bg-white space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">#${o.order_code || o.id} • ${o.customer_name}</p>
+              <p class="text-[10px] text-slate-400">${dateStr} • ${o.delivery_method} • ${o.payment_method}</p>
+            </div>
+            <span class="text-xs font-extrabold text-emerald-700 shrink-0">${rp(o.total)}</span>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2 space-y-0.5 text-[11px] text-slate-700">
+            ${items.map(it => `<p>• ${it.name}${(it.variant || it.color) ? ` [${[it.variant, it.color].filter(Boolean).join(", ")}]` : ""} (${it.qty}x)</p>`).join("")}
+          </div>
+          ${o.status === "pending" ? `
+            <div class="flex gap-2 pt-1">
+              <button onclick="completeOrder(${o.id})" class="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                <i class="fa-solid fa-check mr-1"></i> Selesai / Lunas
+              </button>
+              <button onclick="cancelOrder(${o.id})" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+                Batalkan
+              </button>
+            </div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    async function completeOrder(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      if (!confirm(`Tandai pesanan #${order.order_code} sebagai SELESAI/LUNAS? Stok produk akan otomatis dikurangi dan angka Terjual bertambah.`)) return;
+
+      const items = Array.isArray(order.items) ? order.items : [];
+      try {
+        for (const it of items) {
+          const p = products.find(x => x.id === it.id);
+          if (!p) continue;
+          let newStock = Math.max(0, Number(p.stock || 0) - Number(it.qty || 1));
+          let newVariants = p.variants || "";
+          if (it.variant && String(p.variants || "").trim().startsWith("[")) {
+            try {
+              const arr = JSON.parse(p.variants);
+              const idx = arr.findIndex(v => (v.name || "").trim() === it.variant.trim());
+              if (idx >= 0 && arr[idx].stock !== undefined && arr[idx].stock !== null) {
+                arr[idx].stock = Math.max(0, Number(arr[idx].stock) - Number(it.qty || 1));
+                newVariants = JSON.stringify(arr);
+                newStock = arr.reduce((s, v) => s + Math.max(0, Number(v.stock || 0)), 0);
+              }
+            } catch (e) {}
+          }
+          const newSold = Number(p.sold_count || 0) + Number(it.qty || 1);
+          await sb.from("products").update({ stock: newStock, variants: newVariants, sold_count: newSold }).eq("id", p.id);
+        }
+        await sb.from("orders").update({ status: "completed" }).eq("id", orderId);
+        await loadDataFromSupabase();
+        await loadOrders();
+        alert("Pesanan selesai! Stok & jumlah terjual berhasil diperbarui.");
+      } catch (err) {
+        alert("Gagal memperbarui pesanan: " + err.message);
+      }
+    }
+
+    async function cancelOrder(orderId) {
+      if (!confirm("Batalkan pesanan ini? (Stok produk tidak akan dikurangi)")) return;
+      try {
+        await sb.from("orders").update({ status: "cancelled" }).eq("id", orderId);
+        await loadOrders();
+      } catch (err) {
+        alert("Gagal membatalkan pesanan: " + err.message);
+      }
     }
 
     // Secret 5-tap logo
@@ -1374,13 +1519,14 @@
         document.getElementById("adminDashboardView").classList.remove("hidden");
         document.getElementById("btnAdminLogout").classList.remove("hidden");
         renderAdminList();
+        loadOrders();
       } else {
         document.getElementById("pinError").classList.remove("hidden");
       }
     }
 
     function switchAdminTab(tab) {
-      ["list", "form", "settings"].forEach(t => {
+      ["list", "form", "orders", "settings"].forEach(t => {
         document.getElementById(t === "form" ? "productForm" : ("adminTab" + t.charAt(0).toUpperCase() + t.slice(1))).classList.toggle("hidden", t !== tab);
         const btn = document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
         btn.classList.toggle("border-emerald-600", t === tab);
@@ -1388,6 +1534,7 @@
         btn.classList.toggle("border-transparent", t !== tab);
         btn.classList.toggle("text-slate-500", t !== tab);
       });
+      if (tab === "orders") loadOrders();
       if (tab === "settings") {
         document.getElementById("setStoreName").value = settings.store_name || "";
         document.getElementById("setStoreSubtitle").value = settings.store_subtitle || "";
