@@ -90,9 +90,23 @@
       </div>
     </section>
 
-    <!-- Filter Merek -->
-    <section>
+    <!-- Filter Merek, Kondisi & Urutkan -->
+    <section class="space-y-2.5">
       <div id="brandFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div class="flex items-center gap-2">
+        <select id="conditionFilter" onchange="renderProducts()"
+                class="flex-1 px-3 py-2 bg-white border border-emerald-100 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <option value="Semua">Semua Kondisi</option>
+          <option value="Baru">Baru</option>
+          <option value="Bekas">Bekas</option>
+        </select>
+        <select id="sortFilter" onchange="renderProducts()"
+                class="flex-1 px-3 py-2 bg-white border border-emerald-100 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <option value="newest">Urutkan: Terbaru</option>
+          <option value="cheapest">Harga Termurah</option>
+          <option value="expensive">Harga Termahal</option>
+        </select>
+      </div>
     </section>
 
     <!-- Loading -->
@@ -129,7 +143,10 @@
         <i class="fa-solid fa-arrow-left text-sm"></i>
       </button>
       <p id="detailHeaderTitle" class="text-xs font-bold text-slate-800 truncate flex-1 text-center"></p>
-      <button onclick="openCart()" class="relative w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition">
+      <button onclick="shareCurrentProduct()" title="Bagikan Link Produk" class="w-9 h-9 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center hover:bg-emerald-100 transition shrink-0">
+        <i class="fa-solid fa-share-nodes text-sm"></i>
+      </button>
+      <button onclick="openCart()" class="relative w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition shrink-0">
         <i class="fa-solid fa-bag-shopping text-sm"></i>
         <span id="detailCartCount" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
       </button>
@@ -137,12 +154,16 @@
 
     <!-- Scrollable Body -->
     <div class="flex-1 overflow-y-auto max-w-lg w-full mx-auto pb-24">
-      <!-- Big Product Image -->
-      <div class="relative w-full aspect-square bg-white">
-        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
-        <span id="detailCondBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm"></span>
-        <span id="detailDiscBadgeTop" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white shadow-sm"></span>
-        <div id="detailOutOverlay" class="hidden absolute inset-0 bg-slate-900/45 flex items-center justify-center">
+      <!-- Big Product Image Gallery (Geser ala Shopee) -->
+      <div class="relative w-full aspect-square bg-white overflow-hidden">
+        <div id="detailGallery" onscroll="updateGalleryCounter()" class="w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
+          <img id="detailImg" src="" alt="" class="w-full h-full object-cover shrink-0 snap-center" />
+        </div>
+        <span id="detailCondBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm pointer-events-none"></span>
+        <span id="detailLabelBadge" class="hidden absolute top-11 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white shadow-sm pointer-events-none"></span>
+        <span id="detailDiscBadgeTop" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white shadow-sm pointer-events-none"></span>
+        <span id="detailGalleryCounter" class="hidden absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/60 text-white text-[11px] font-bold pointer-events-none">1/1</span>
+        <div id="detailOutOverlay" class="hidden absolute inset-0 bg-slate-900/45 flex items-center justify-center pointer-events-none">
           <span class="px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-extrabold tracking-wide shadow">STOK HABIS</span>
         </div>
       </div>
@@ -429,6 +450,15 @@
                 </select>
               </div>
               <div class="col-span-2">
+                <label class="block text-xs font-semibold mb-1">Label Status Unit (Opsional)</label>
+                <select id="pLabel" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+                  <option value="">Tidak ada label</option>
+                  <option value="Best Seller">Best Seller</option>
+                  <option value="Promo">Promo</option>
+                  <option value="Unit Terbatas">Unit Terbatas</option>
+                </select>
+              </div>
+              <div class="col-span-2">
                 <label class="block text-xs font-semibold mb-1">Spek Singkat</label>
                 <input id="pSpec" type="text" placeholder="BH 89%, Fullset, Mulus"
                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
@@ -471,12 +501,19 @@
                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
               </div>
               <div class="col-span-2 space-y-2">
-                <label class="block text-xs font-semibold">Foto Produk (Upload dari HP atau Tempel URL)</label>
+                <label class="block text-xs font-semibold">Foto Utama Produk (Upload / URL)</label>
                 <input id="pImageFile" type="file" accept="image/*" onchange="handleImageUpload(event)"
                        class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-semibold" />
                 <input id="pImageUrl" type="text" placeholder="Atau tempel URL gambar https://..."
                        class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs" />
                 <img id="pImagePreview" class="hidden h-24 w-24 object-cover rounded-xl border border-slate-200" />
+              </div>
+              <div class="col-span-2 space-y-1.5">
+                <label class="block text-xs font-semibold">Foto Tambahan / Galeri (Opsional, pisahkan dengan enter)</label>
+                <input id="pExtraFiles" type="file" accept="image/*" multiple onchange="handleExtraImagesUpload(event)"
+                       class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-700 file:font-semibold" />
+                <textarea id="pImages" rows="2" placeholder="URL foto ke-2, ke-3, dst (1 baris per foto)..."
+                          class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs"></textarea>
               </div>
             </div>
             <div class="flex gap-2 pt-2">
@@ -711,22 +748,35 @@
         </button>`).join("");
     }
 
+    function getMinProductPrice(p) {
+      const basePrice = finalPrice(p);
+      const variantObjs = parseVariants(p.variants, basePrice);
+      const hasCustom = variantObjs.some(v => v.hasCustomPrice);
+      return hasCustom ? Math.min(...variantObjs.map(v => v.price)) : basePrice;
+    }
+
     function renderProducts() {
       const q = document.getElementById("searchInput").value.toLowerCase();
+      const condVal = document.getElementById("conditionFilter") ? document.getElementById("conditionFilter").value : "Semua";
+      const sortVal = document.getElementById("sortFilter") ? document.getElementById("sortFilter").value : "newest";
       const filtered = products.filter(p => {
         const matchBrand = selectedBrand === "Semua" || p.brand === selectedBrand;
+        const matchCond = condVal === "Semua" || p.condition === condVal;
         const matchText =
           (p.name || "").toLowerCase().includes(q) ||
           (p.brand || "").toLowerCase().includes(q) ||
           (p.spec || "").toLowerCase().includes(q) ||
           (p.variants || "").toLowerCase().includes(q) ||
           (p.colors || "").toLowerCase().includes(q);
-        return matchBrand && matchText;
+        return matchBrand && matchCond && matchText;
       }).sort((a, b) => {
-        // Produk yang ready stock (stok > 0) tampil di atas, stok habis (0) turun ke paling bawah
+        // Produk yang ready stock (stok > 0) selalu di atas, stok habis (0) turun ke paling bawah
         const aOut = Number(a.stock || 0) <= 0 ? 1 : 0;
         const bOut = Number(b.stock || 0) <= 0 ? 1 : 0;
-        return aOut - bOut;
+        if (aOut !== bOut) return aOut - bOut;
+        if (sortVal === "cheapest") return getMinProductPrice(a) - getMinProductPrice(b);
+        if (sortVal === "expensive") return getMinProductPrice(b) - getMinProductPrice(a);
+        return 0;
       });
       const grid = document.getElementById("productGrid");
       const empty = document.getElementById("emptyState");
@@ -753,6 +803,7 @@
             <div class="relative aspect-square bg-slate-100">
               <img src="${p.img || 'https://via.placeholder.com/400?text=HP'}" alt="${p.name}" class="w-full h-full object-cover ${isOutOfStock ? 'grayscale-[45%]' : ''}" />
               <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${p.condition === 'Baru' ? 'bg-emerald-600 text-white' : 'bg-slate-800/90 text-white'}">${p.condition}</span>
+              ${p.label && !isOutOfStock ? `<span class="absolute top-8 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-500 text-white shadow-xs">${p.label}</span>` : ''}
               ${hasDisc && !isOutOfStock ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">-${pct}%</span>` : ''}
               ${isOutOfStock ? `
                 <div class="absolute inset-0 bg-slate-900/45 flex items-center justify-center">
@@ -805,13 +856,32 @@
       const isOut = totalStock <= 0;
 
       document.getElementById("detailHeaderTitle").textContent = p.name || "";
-      const imgEl = document.getElementById("detailImg");
-      imgEl.src = p.img || "https://via.placeholder.com/600?text=HP";
-      imgEl.className = `w-full h-full object-cover ${isOut ? "grayscale-[45%]" : ""}`;
+      const extraImgs = (p.images || "").split(/\n|,/).map(s => s.trim()).filter(Boolean);
+      const allImgs = [p.img, ...extraImgs].filter(Boolean);
+      if (!allImgs.length) allImgs.push("https://via.placeholder.com/600?text=HP");
+      const galleryEl = document.getElementById("detailGallery");
+      galleryEl.innerHTML = allImgs.map(src => `<img src="${src}" alt="${p.name || ''}" class="w-full h-full object-cover shrink-0 snap-center ${isOut ? 'grayscale-[45%]' : ''}" />`).join("");
+      galleryEl.scrollLeft = 0;
+      const gCounter = document.getElementById("detailGalleryCounter");
+      if (allImgs.length > 1) {
+        gCounter.textContent = `1/${allImgs.length}`;
+        gCounter.dataset.total = allImgs.length;
+        gCounter.classList.remove("hidden");
+      } else {
+        gCounter.classList.add("hidden");
+      }
 
       const condBadge = document.getElementById("detailCondBadge");
       condBadge.textContent = p.condition || "Bekas";
-      condBadge.className = `absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${p.condition === "Baru" ? "bg-emerald-600 text-white" : "bg-slate-800/90 text-white"}`;
+      condBadge.className = `absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm pointer-events-none ${p.condition === "Baru" ? "bg-emerald-600 text-white" : "bg-slate-800/90 text-white"}`;
+
+      const lblBadge = document.getElementById("detailLabelBadge");
+      if (p.label && !isOut) {
+        lblBadge.textContent = p.label;
+        lblBadge.classList.remove("hidden");
+      } else {
+        lblBadge.classList.add("hidden");
+      }
 
       const discTop = document.getElementById("detailDiscBadgeTop");
       const promoStrip = document.getElementById("detailPromoStrip");
@@ -855,10 +925,16 @@
       const btnCart = document.getElementById("detailBtnCart");
       const btnBuy = document.getElementById("detailBtnBuy");
       btnCart.disabled = isOut;
-      btnBuy.disabled = isOut;
-      btnCart.className = `flex-1 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${isOut ? "bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-200" : "bg-emerald-50 border border-emerald-600 text-emerald-700 hover:bg-emerald-100"}`;
-      btnBuy.className = `flex-1 py-3 rounded-xl text-xs font-bold transition shadow-sm ${isOut ? "bg-slate-300 text-slate-500 cursor-not-allowed" : "bg-emerald-700 hover:bg-emerald-800 text-white"}`;
-      btnBuy.textContent = isOut ? "Stok Habis" : "Beli Sekarang";
+      btnBuy.disabled = false;
+      btnCart.classList.toggle("hidden", isOut);
+      btnCart.className = `flex-1 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-emerald-50 border border-emerald-600 text-emerald-700 hover:bg-emerald-100`;
+      if (isOut) {
+        btnBuy.className = `flex-1 py-3 rounded-xl text-xs font-bold transition shadow-sm bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-1.5`;
+        btnBuy.innerHTML = `<i class="fa-brands fa-whatsapp text-sm"></i> Tanya Kapan Ready`;
+      } else {
+        btnBuy.className = `flex-1 py-3 rounded-xl text-xs font-bold transition shadow-sm bg-emerald-700 hover:bg-emerald-800 text-white`;
+        btnBuy.textContent = "Beli Sekarang";
+      }
 
       document.getElementById("productDetailModal").classList.remove("hidden");
     }
@@ -868,8 +944,36 @@
       activeDetailProduct = null;
     }
 
+    function updateGalleryCounter() {
+      const g = document.getElementById("detailGallery");
+      const c = document.getElementById("detailGalleryCounter");
+      if (!g || !c || c.classList.contains("hidden")) return;
+      const total = Number(c.dataset.total || 1);
+      const idx = Math.min(total, Math.max(1, Math.round(g.scrollLeft / g.clientWidth) + 1));
+      c.textContent = `${idx}/${total}`;
+    }
+
+    function shareCurrentProduct() {
+      if (!activeDetailProduct) return;
+      const url = `${window.location.origin}${window.location.pathname}?produk=${activeDetailProduct.id}`;
+      const text = `Cek *${activeDetailProduct.name}* (${rp(getMinProductPrice(activeDetailProduct))}) di ${settings.store_name || DEFAULT_SETTINGS.store_name}:`;
+      if (navigator.share) {
+        navigator.share({ title: activeDetailProduct.name, text, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => alert("Link produk berhasil disalin!"));
+      } else {
+        prompt("Salin link produk:", url);
+      }
+    }
+
     function detailActionAdd(openCartAfter) {
-      if (!activeDetailProduct || Number(activeDetailProduct.stock || 0) <= 0) return;
+      if (!activeDetailProduct) return;
+      if (Number(activeDetailProduct.stock || 0) <= 0) {
+        const p = activeDetailProduct;
+        const msg = `Halo Admin *${settings.store_name || DEFAULT_SETTINGS.store_name}*, produk *${p.name}* saat ini stoknya habis. Kira-kira kapan ready lagi ya?`;
+        window.open(`https://wa.me/${settings.wa}?text=${encodeURIComponent(msg)}`, "_blank");
+        return;
+      }
       const p = activeDetailProduct;
       const variantObjs = parseVariants(p.variants, finalPrice(p));
       const colors = splitList(p.colors);
@@ -1294,6 +1398,30 @@
       reader.readAsDataURL(file);
     }
 
+    function handleExtraImagesUpload(e) {
+      const files = [...e.target.files];
+      if (!files.length) return;
+      const area = document.getElementById("pImages");
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const max = 600;
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.68);
+            area.value = (area.value.trim() ? area.value.trim() + "\n" : "") + dataUrl;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     function syncSinglePriceVisibility() {
       const hasRows = document.querySelectorAll("#variantRowsWrap .variant-row").length > 0;
       document.getElementById("singlePriceWrap").classList.toggle("hidden", hasRows);
@@ -1389,7 +1517,9 @@
         spec: document.getElementById("pSpec").value.trim(),
         variants: variantsStr,
         colors: document.getElementById("pColors").value.trim(),
-        img: document.getElementById("pImageUrl").value.trim()
+        img: document.getElementById("pImageUrl").value.trim(),
+        label: document.getElementById("pLabel").value,
+        images: document.getElementById("pImages").value.trim()
       };
       try {
         if (idVal) {
@@ -1424,6 +1554,8 @@
       document.getElementById("pSpec").value = p.spec || "";
       document.getElementById("pColors").value = p.colors || "";
       document.getElementById("pImageUrl").value = p.img || "";
+      document.getElementById("pLabel").value = p.label || "";
+      document.getElementById("pImages").value = p.images || "";
 
       const wrap = document.getElementById("variantRowsWrap");
       wrap.innerHTML = "";
@@ -1509,7 +1641,11 @@
       }
     }
 
-    loadDataFromSupabase();
+    loadDataFromSupabase().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      const prodId = Number(params.get("produk"));
+      if (prodId) openProductDetail(prodId);
+    });
     if (window.location.search.includes("admin")) {
       openAdminModal();
     }
