@@ -14,148 +14,83 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      :root{--market-green:#087c5a;--market-dark:#084b3d;--market-bg:#f5f7f8;--market-line:#e4e9e8}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--market-bg);color:#172522;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-    [hidden],.hidden{display:none!important}
-    button,a,input,select{-webkit-tap-highlight-color:transparent}
-    button{cursor:pointer}button:disabled{cursor:not-allowed}
-    :focus-visible{outline:2px solid #079775;outline-offset:3px}
-    #marketHeader{background:#fff;border-bottom:1px solid var(--market-line);box-shadow:0 3px 18px #142b2210;position:sticky;top:0;z-index:30}
-    .market-header-inner{max-width:1248px;margin:auto;padding:14px 24px;display:grid;grid-template-columns:auto minmax(180px,1fr) auto;gap:28px;align-items:center}
-    .store-brand{display:flex;align-items:center;gap:11px;min-width:0}
-    .brand-mark{display:grid;place-items:center;width:44px;height:44px;flex:none;color:#fff;background:var(--market-green);border-radius:14px;font-size:23px;box-shadow:0 5px 10px #087c5a20}
-    .brand-copy{min-width:0}.brand-copy h1{font-size:16px;line-height:1.25;font-weight:800;letter-spacing:-.45px;margin:0;white-space:nowrap}.brand-copy h1 span{color:var(--market-green)}.brand-copy p{font-size:11px;color:#71807a;margin:3px 0 0}
-    .market-search{height:44px;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid #dde5e1;background:#f5f7f6;border-radius:11px;color:var(--market-green)}
-    .market-search:focus-within{border-color:#079775;background:#fff;box-shadow:0 0 0 3px #07977518}
-    .market-search input{border:0;outline:none!important;background:transparent;width:100%;font-size:14px;min-width:0;color:#1a2924}
-    .header-actions{display:flex;align-items:center;gap:18px}
-    .header-action{position:relative;display:flex;align-items:center;gap:7px;color:#43574f;text-decoration:none;font-size:12px;font-weight:650;background:transparent;border:0;white-space:nowrap}
-    .header-action i{font-size:20px;color:var(--market-green)}.header-cart{padding:10px 14px;border:1px solid #cde4da;border-radius:10px;background:#eff8f3}
-    .count-bubble{position:absolute;top:-6px;right:-7px;border:2px solid white;border-radius:20px;min-width:19px;height:19px;padding:0 3px;background:#e34c45;color:white;font-size:10px;font-weight:800;display:grid;place-items:center}
-    #marketMain{max-width:1248px;margin:auto;padding:24px 24px 30px;display:flex;flex-direction:column;gap:20px}
-    .market-hero{position:relative;isolation:isolate;overflow:hidden;min-height:282px;border-radius:22px;background:linear-gradient(115deg,#074b3b 0%,#0b7659 58%,#22a67a 100%);color:#fff;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;box-shadow:0 10px 30px #074b3b16}
-    .hero-content{padding:34px 38px;z-index:2}
-    .hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#e3fff2;padding:6px 10px;border-radius:20px;background:#ffffff16;border:1px solid #ffffff35}
-    .hero-content h2{font-size:clamp(30px,4vw,48px);font-weight:850;letter-spacing:-1.7px;line-height:1.05;margin:15px 0 11px}
-    .hero-content p{max-width:430px;font-size:14px;line-height:1.55;color:#e0f7ed;margin:0 0 19px}
-    .hero-cta{display:inline-flex;align-items:center;gap:15px;border:0;border-radius:10px;background:#fff;color:#075c44;font-size:13px;font-weight:800;padding:12px 17px;box-shadow:0 6px 15px #00332220}.hero-cta:hover{background:#e3fff0}
-    .hero-visual{height:100%;min-height:220px;position:relative;display:flex;align-items:center;justify-content:center;padding:22px;isolation:isolate}
-    .hero-orbit{position:absolute;z-index:-1;border:1px solid #ffffff39;border-radius:50%;aspect-ratio:1;width:340px}.orbit-two{width:280px;background:#ffffff12}
-    .featured-product{width:clamp(138px,20vw,244px);aspect-ratio:1;position:relative;border-radius:24px;background:#ffffff18;border:1px solid #ffffff70;padding:9px;box-shadow:0 18px 45px #00392f40;transform:rotate(-7deg);overflow:hidden}
-    .featured-product[role=button]{cursor:pointer}.featured-product img{height:100%;width:100%;object-fit:cover;border-radius:16px;background:#fff}
-    .hero-placeholder{height:100%;display:grid;place-items:center;font-size:clamp(64px,11vw,132px);color:#b5f0d9}
-    .feature-name{position:absolute;bottom:19px;max-width:88%;color:#104b3b;background:white;border-radius:8px;padding:7px 11px;font-size:11px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 8px 20px #03433344}
-    .trust-row{background:white;border:1px solid var(--market-line);border-radius:15px;display:grid;grid-template-columns:repeat(3,1fr);padding:14px 12px}
-    .trust-row>div{display:flex;gap:10px;align-items:center;justify-content:center;padding:3px 8px}.trust-row>div+div{border-left:1px solid var(--market-line)}
-    .trust-icon{width:36px;height:36px;background:#eaf7f0;color:var(--market-green);border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}
-    .trust-row strong,.trust-row small{display:block}.trust-row strong{font-size:13px;color:#26372f}.trust-row small{font-size:11px;color:#74817b;margin-top:2px}
-    .catalog-toolbar{scroll-margin-top:92px;display:flex;flex-direction:column;gap:12px}
-    .catalog-heading{display:flex;align-items:end;justify-content:space-between;gap:8px}.catalog-heading h2{font-size:25px;font-weight:800;letter-spacing:-.65px;line-height:1.1;margin:0 0 4px}.catalog-heading p{font-size:12px;color:#71807a;margin:0}
-    .reset-button{background:none;border:0;font-size:12px;font-weight:700;color:var(--market-green);white-space:nowrap;padding:8px 0}
-    #brandFilters{display:flex;gap:8px;overflow:auto;padding:2px 1px 5px;min-height:43px}#brandFilters button{padding:10px 19px;border-radius:10px;font-size:13px;white-space:nowrap;flex:none}
-    .filter-row{display:flex;gap:9px;align-items:center}.filter-row label{color:#64746c;font-size:12px;font-weight:650;margin-right:2px;white-space:nowrap}.filter-row label i{margin-right:5px}
-    .filter-row select{background:#fff;border:1px solid #dfe5e3;border-radius:9px;padding:10px 12px;color:#33463d;font-weight:650;font-size:12px;min-width:142px;max-width:100%}
-    #productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-    #productGrid .market-product{border:1px solid #e1e7e4;border-radius:14px;box-shadow:0 2px 5px #192f2507;transition:transform .2s,box-shadow .2s;min-width:0}
-    #productGrid .market-product:hover{box-shadow:0 7px 24px #163b2d14;transform:translateY(-3px)}
-    .product-media{background:#f4f6f5;position:relative;overflow:hidden;aspect-ratio:1}
-    .product-media img{object-fit:cover;width:100%;height:100%;transition:transform .25s}.market-product:hover .product-media img{transform:scale(1.035)}
-    .product-info{padding:13px!important}.product-info>p:first-child{font-size:11px;font-weight:750;letter-spacing:.03em}.product-info h3{font-size:15px;line-height:1.35;margin:5px 0 3px;font-weight:650;min-height:2.7em}.product-info>p:nth-of-type(2){font-size:11px}
-    .product-info>div:last-child>p:not(.line-through){font-size:20px;letter-spacing:-.5px;margin-top:3px}
-    .product-bottom{flex-wrap:wrap;align-items:center;gap:7px!important}.product-bottom>span{font-size:11px}.product-bottom button{font-size:11px;padding:8px 10px;border-radius:8px;white-space:nowrap}
-    #emptyState{border-color:#e1e7e4;padding:40px 15px}
-    .market-nav{display:none}
-    #floatingCart{max-width:400px}
-    #productDetailModal{background:#f5f7f8}
-    #productDetailModal>div:nth-child(2){max-width:720px}
-    #productDetailModal>div:nth-child(2)>div:first-child{max-height:500px;aspect-ratio:1.25}
-    #detailGallery img{object-fit:contain}
-    #productDetailModal>div:first-child,#productDetailModal>div:last-child>div{max-width:720px}
-    #optionModal>div,#cartModal>div{border:1px solid #e5e9e7}
-    #optionModal>div{max-height:90vh;overflow:auto}
-    @media(min-width:1200px){#productGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-    @media(max-width:850px){.market-header-inner{gap:15px}.header-action>span:not(.count-bubble){display:none}#productGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:620px){
-      body{padding-bottom:90px!important}
-      .market-header-inner{padding:10px 14px 12px;grid-template-columns:minmax(0,1fr) auto;gap:11px}
-      .store-brand{grid-column:1;grid-row:1}.brand-mark{width:38px;height:38px;font-size:20px;border-radius:11px}
-      .brand-copy h1{font-size:14px;overflow:hidden;text-overflow:ellipsis}.brand-copy p{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .header-actions{grid-column:2;grid-row:1;gap:12px}.header-action i{font-size:19px}.header-cart{padding:9px 10px}.market-search{grid-column:1/-1;grid-row:2;height:41px}
-      #marketMain{padding:13px 12px 24px;gap:15px}.market-hero{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);min-height:208px;border-radius:15px}
-      .hero-content{padding:17px 0 17px 16px}.hero-badge{font-size:9px;padding:4px 7px;max-width:100%;white-space:normal}.hero-content h2{font-size:clamp(24px,6.6vw,35px);letter-spacing:-.9px;margin:10px 0 7px}.hero-content p{font-size:11px;line-height:1.4;margin-bottom:12px}.hero-cta{font-size:11px;padding:9px 10px;gap:7px}
-      .hero-visual{padding:6px;min-height:180px}.hero-orbit{width:190px}.orbit-two{width:145px}.featured-product{width:min(100%,128px);padding:5px;border-radius:14px}.featured-product img{border-radius:10px}.feature-name{font-size:9px;bottom:12px;padding:5px}
-      .trust-row{padding:9px 3px;border-radius:11px}.trust-row>div{flex-direction:column;text-align:center;gap:4px;padding:3px 2px}.trust-icon{width:30px;height:30px;font-size:15px}.trust-row strong{font-size:11px}.trust-row small{font-size:9px;line-height:1.2}
-      .catalog-toolbar{scroll-margin-top:118px;gap:9px}.catalog-heading h2{font-size:21px}.catalog-heading p{font-size:11px}.reset-button{font-size:11px}#brandFilters button{font-size:12px;padding:8px 15px}.filter-row{gap:6px}.filter-row label{font-size:0}.filter-row label i{font-size:14px;margin:0}.filter-row select{flex:1;min-width:0;width:0;font-size:11px;padding:9px}
-      #productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-info{padding:9px!important}.product-info h3{font-size:13px}.product-info>div:last-child>p:not(.line-through){font-size:17px}.product-bottom button{padding:6px 7px;font-size:10px}.product-bottom>span{font-size:10px}
-      .market-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:white;border-top:1px solid var(--market-line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 max(9px,env(safe-area-inset-bottom));box-shadow:0 -5px 24px #163b2d13}.market-nav button{background:transparent;border:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#62746b;font-weight:650;padding:3px}.market-nav button:first-child{color:var(--market-green)}.market-nav button i{font-size:19px}.market-nav .count-bubble{right:calc(50% - 24px);top:-5px}
-      #floatingCart{bottom:72px;max-width:none}#floatingCart button{padding:11px 13px}
-    }
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-
   </style>
 </head>
-<body class="text-slate-800 pb-24" id="storeTop">
+<body class="text-slate-800 pb-24">
 
-  <header id="marketHeader" class="sticky top-0 z-30">
-    <div class="market-header-inner">
-      <div onclick="handleLogoTap()" class="store-brand cursor-pointer select-none">
-        <div class="brand-mark"><i class="fa-solid fa-mobile-screen-button"></i></div>
-        <div class="brand-copy">
-          <h1 id="uiStoreName">Dicky Hp Murah <span>Jogja</span></h1>
-          <p id="uiStoreSubtitle">Toko HP Berkualitas Jogja</p>
+  <!-- Header & Search -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-emerald-100/80">
+    <div class="max-w-lg mx-auto px-4 pt-3 pb-3.5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div onclick="handleLogoTap()" class="flex items-center gap-2.5 cursor-pointer select-none">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-600 shrink-0">
+            <i class="fa-solid fa-mobile-screen text-lg"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1">
+              <h1 id="uiStoreName" class="font-bold text-slate-900 text-[15px]">Dicky Hp Murah <span class="text-emerald-600">Jogja</span></h1>
+              <i class="fa-solid fa-circle-check text-sky-500 text-[13px] shrink-0" title="Verified Store"></i>
+            </div>
+            <p id="uiStoreSubtitle" class="text-[11px] text-slate-500 font-medium">Toko HP Berkualitas Jogja</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a id="uiHeaderMaps" href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
+             title="Lokasi Store"
+             class="w-9 h-9 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center hover:bg-emerald-100 transition">
+            <i class="fa-solid fa-location-dot text-sm"></i>
+          </a>
+          <button onclick="openCart()" title="Keranjang"
+                  class="relative w-10 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center hover:bg-emerald-800 transition shadow-sm">
+            <i class="fa-solid fa-bag-shopping text-sm"></i>
+            <span id="cartCount" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
         </div>
       </div>
-      <div class="market-search">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input id="searchInput" type="search" oninput="renderProducts()" placeholder="Cari HP, merek, atau spesifikasi..." aria-label="Cari produk"/>
-      </div>
-      <div class="header-actions">
-        <a id="uiHeaderMaps" href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener" title="Lokasi Store" aria-label="Lokasi toko" class="header-action">
-          <i class="fa-solid fa-location-dot"></i><span>Lokasi</span>
-        </a>
-        <button onclick="openCart()" title="Keranjang" aria-label="Keranjang" class="header-action header-cart">
-          <i class="fa-solid fa-bag-shopping"></i><span>Keranjang</span>
-          <span id="cartCount" class="hidden count-bubble">0</span>
-        </button>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input id="searchInput" type="text" oninput="renderProducts()" placeholder="Cari tipe HP atau merek..."
+               class="w-full pl-10 pr-4 py-2.5 bg-slate-50/70 border border-emerald-100 rounded-xl text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-emerald-400/50 focus:border-emerald-300 transition" />
       </div>
     </div>
   </header>
 
-  <main id="marketMain">
-    <section class="market-hero">
-      <div class="hero-content">
-        <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> <span id="uiHeroBadge">Unit Berkualitas • Harga Bersahabat</span></div>
-        <h2>HP impianmu,<br>harga bersahabat.</h2>
-        <p>Temukan smartphone baru dan bekas bergaransi di Jogja. Belanja mudah, checkout via WhatsApp.</p>
-        <button class="hero-cta" onclick="goCatalog()">Jelajahi produk <i class="fa-solid fa-arrow-right"></i></button>
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-5">
+    <!-- Hero Card -->
+    <section class="bg-white rounded-3xl border border-emerald-100/90 p-5 shadow-sm shadow-emerald-900/5 space-y-4">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-semibold">
+        <i class="fa-regular fa-circle-check"></i>
+        <span id="uiHeroBadge">Unit Berkualitas • Harga Bersahabat</span>
       </div>
-      <div class="hero-visual">
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-        <div id="heroFeature" class="featured-product">
-          <div id="heroPlaceholder" class="hero-placeholder"><i class="fa-solid fa-mobile-screen-button"></i></div>
-          <img id="heroProductImage" alt="" hidden />
-        </div>
-        <span id="heroProductName" class="feature-name" hidden></span>
+
+      <div class="space-y-2">
+        <h2 class="text-2xl font-extrabold text-slate-900 leading-tight tracking-tight">
+          Cari Smartphone Murah &amp; Bergaransi di Jogja?
+        </h2>
+        <p class="text-[13px] text-slate-600 leading-relaxed">
+          Pilih unit favoritmu, masukkan ke keranjang, lalu checkout langsung ke WhatsApp Admin. Bisa <strong class="text-slate-800">Transfer Bank</strong> atau <strong class="text-slate-800">Cash / COD</strong>.
+        </p>
       </div>
+
+
     </section>
-    <section class="trust-row" aria-label="Keunggulan toko">
-      <div><span class="trust-icon"><i class="fa-solid fa-shield-halved"></i></span><span><strong>Garansi</strong><small>Unit baru & bekas</small></span></div>
-      <div><span class="trust-icon"><i class="fa-solid fa-motorcycle"></i></span><span><strong>COD Jogja</strong><small>Cek unit langsung</small></span></div>
-      <div><span class="trust-icon"><i class="fa-brands fa-whatsapp"></i></span><span><strong>Chat Admin</strong><small>Order via WhatsApp</small></span></div>
-    </section>
-    <section id="catalogSection" class="catalog-toolbar">
-      <div class="catalog-heading"><div><h2>Katalog HP</h2><p id="productCount" aria-live="polite">Temukan pilihan HP yang sesuai untukmu.</p></div><button class="reset-button" onclick="resetCatalog()"><i class="fa-solid fa-rotate-left"></i> Reset filter</button></div>
-      <div id="brandFilters" class="no-scrollbar" aria-label="Filter merek"></div>
-      <div class="filter-row">
-        <label for="conditionFilter"><i class="fa-solid fa-sliders"></i> Kondisi</label>
-        <select id="conditionFilter" onchange="renderProducts()">
+
+    <!-- Filter Merek, Kondisi & Urutkan -->
+    <section class="space-y-2.5">
+      <div id="brandFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div class="flex items-center gap-2">
+        <select id="conditionFilter" onchange="renderProducts()"
+                class="flex-1 px-3 py-2 bg-white border border-emerald-100 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
           <option value="Semua">Semua Kondisi</option>
           <option value="Baru">Baru</option>
           <option value="Bekas">Bekas</option>
         </select>
-        <select id="sortFilter" onchange="renderProducts()" aria-label="Urutkan produk">
-          <option value="newest">Terbaru</option>
+        <select id="sortFilter" onchange="renderProducts()"
+                class="flex-1 px-3 py-2 bg-white border border-emerald-100 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-400/50">
+          <option value="newest">Urutkan: Terbaru</option>
           <option value="cheapest">Harga Termurah</option>
           <option value="expensive">Harga Termahal</option>
         </select>
@@ -221,13 +156,6 @@
       </div>
     </section>
   </main>
-
-  <nav class="market-nav" aria-label="Navigasi utama">
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
-    <button onclick="goCatalog()"><i class="fa-solid fa-grip"></i><span>Katalog</span></button>
-    <button onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i><span>Keranjang</span><span id="navCartCount" class="hidden count-bubble">0</span></button>
-    <button onclick="window.open('https://wa.me/'+settings.wa,'_blank','noopener')"><i class="fa-brands fa-whatsapp"></i><span>Chat</span></button>
-  </nav>
 
   <!-- Floating Bar Keranjang -->
   <div id="floatingCart" class="hidden fixed bottom-4 left-4 right-4 z-20 max-w-lg mx-auto">
@@ -864,43 +792,10 @@
         loading.classList.add("hidden");
         renderBrandFilters();
         renderProducts();
-        updateHeroFeature();
         if (adminLoggedIn) renderAdminList();
       }
     }
 
-    function goCatalog() {
-      document.getElementById("catalogSection").scrollIntoView({behavior:"smooth",block:"start"});
-    }
-    function resetCatalog() {
-      selectedBrand = "Semua";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("conditionFilter").value = "Semua";
-      document.getElementById("sortFilter").value = "newest";
-      renderBrandFilters();
-      renderProducts();
-    }
-    function updateHeroFeature() {
-      const p = products.find(x => Number(x.stock || 0) > 0 && x.img);
-      const image = document.getElementById("heroProductImage");
-      const feature = document.getElementById("heroFeature");
-      const name = document.getElementById("heroProductName");
-      const placeholder = document.getElementById("heroPlaceholder");
-      image.hidden = true;
-      name.hidden = true;
-      placeholder.hidden = false;
-      feature.onclick = null;
-      feature.removeAttribute("role"); feature.removeAttribute("tabindex"); feature.onkeydown = null;
-      if (!p) return;
-      image.onload = () => { image.hidden = false; placeholder.hidden = true; name.hidden = false; };
-      image.onerror = () => { image.hidden = true; placeholder.hidden = false; name.hidden = true; };
-      image.alt = p.name || "Smartphone";
-      name.textContent = p.name || "Lihat produk";
-      feature.setAttribute("role", "button"); feature.setAttribute("tabindex", "0");
-      feature.onclick = () => openProductDetail(p.id);
-      feature.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProductDetail(p.id); } };
-      image.src = p.img;
-    }
     function renderBrandFilters() {
       const brands = ["Semua", ...new Set(products.map(p => p.brand).filter(Boolean))];
       document.getElementById("brandFilters").innerHTML = brands.map(b => `
@@ -942,7 +837,6 @@
       });
       const grid = document.getElementById("productGrid");
       const empty = document.getElementById("emptyState");
-      document.getElementById("productCount").textContent = filtered.length + " produk ditemukan";
       if (!filtered.length) {
         grid.innerHTML = "";
         empty.classList.remove("hidden");
@@ -962,9 +856,9 @@
         const isOutOfStock = totalStock <= 0;
 
         return `
-          <div onclick="openProductDetail(${p.id})" class="market-product cursor-pointer bg-white rounded-2xl border ${isOutOfStock ? 'border-slate-200 opacity-90' : 'border-emerald-100'} overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
-            <div class="product-media relative aspect-square bg-slate-100">
-              <img loading="lazy" decoding="async" src="${p.img || 'https://via.placeholder.com/400?text=HP'}" alt="${p.name}" class="w-full h-full object-cover ${isOutOfStock ? 'grayscale-[45%]' : ''}" />
+          <div onclick="openProductDetail(${p.id})" class="cursor-pointer bg-white rounded-2xl border ${isOutOfStock ? 'border-slate-200 opacity-90' : 'border-emerald-100'} overflow-hidden flex flex-col shadow-xs hover:shadow-md transition">
+            <div class="relative aspect-square bg-slate-100">
+              <img src="${p.img || 'https://via.placeholder.com/400?text=HP'}" alt="${p.name}" class="w-full h-full object-cover ${isOutOfStock ? 'grayscale-[45%]' : ''}" />
               <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${p.condition === 'Baru' ? 'bg-emerald-600 text-white' : 'bg-slate-800/90 text-white'}">${p.condition}</span>
               ${p.label && !isOutOfStock ? `<span class="absolute top-8 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-500 text-white shadow-xs">${p.label}</span>` : ''}
               ${hasDisc && !isOutOfStock ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">-${pct}%</span>` : ''}
@@ -973,7 +867,7 @@
                   <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold tracking-wide shadow">STOK HABIS</span>
                 </div>` : ''}
             </div>
-            <div class="product-info p-3 flex-1 flex flex-col">
+            <div class="p-3 flex-1 flex flex-col">
               <p class="text-[10px] font-semibold text-emerald-600 uppercase tracking-wide">${p.brand}</p>
               <h3 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5">${p.name}</h3>
               <p class="text-[10px] text-slate-500 line-clamp-1 mt-0.5">${p.spec || ''}</p>
@@ -988,7 +882,7 @@
               <div class="mt-auto pt-2">
                 ${hasDisc ? `<p class="text-[10px] text-slate-400 line-through">${rp(p.price)}</p>` : ''}
                 <p class="text-sm font-extrabold ${isOutOfStock ? 'text-slate-500' : 'text-emerald-700'}">${hasCustomVarPrice ? `<span class="text-[10px] font-semibold text-slate-500 mr-0.5">Mulai</span>` : ''}${rp(minVarPrice)}</p>
-                <div class="product-bottom flex items-center justify-between mt-2 gap-1">
+                <div class="flex items-center justify-between mt-2 gap-1">
                   <span class="text-[10px] font-semibold ${isOutOfStock ? 'text-rose-500' : 'text-slate-500'}">${isOutOfStock ? 'Stok: Kosong' : `Stok: ${totalStock}`}${Number(p.sold_count || 0) > 0 ? ` • Terjual ${p.sold_count}` : ''}</span>
                   <button ${isOutOfStock ? 'disabled' : ''} onclick="event.stopPropagation(); handleAddClick(${p.id})"
                     class="px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition ${!isOutOfStock ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">
@@ -1324,9 +1218,6 @@
       const badge = document.getElementById("cartCount");
       badge.textContent = count;
       badge.classList.toggle("hidden", count === 0);
-      const nBadge = document.getElementById("navCartCount");
-      nBadge.textContent = count;
-      nBadge.classList.toggle("hidden", count === 0);
       const dBadge = document.getElementById("detailCartCount");
       if (dBadge) {
         dBadge.textContent = count;
