@@ -27,7 +27,10 @@
             <i class="fa-solid fa-mobile-screen text-lg"></i>
           </div>
           <div class="leading-tight">
-            <h1 id="uiStoreName" class="font-bold text-slate-900 text-[15px]">Dicky Hp Murah <span class="text-emerald-600">Jogja</span></h1>
+            <div class="flex items-center gap-1">
+              <h1 id="uiStoreName" class="font-bold text-slate-900 text-[15px]">Dicky Hp Murah <span class="text-emerald-600">Jogja</span></h1>
+              <i class="fa-solid fa-circle-check text-sky-500 text-[13px] shrink-0" title="Verified Store"></i>
+            </div>
             <p id="uiStoreSubtitle" class="text-[11px] text-slate-500 font-medium">Toko HP Berkualitas Jogja</p>
           </div>
         </div>
@@ -72,22 +75,7 @@
         </p>
       </div>
 
-      <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 space-y-3">
-        <div class="space-y-1">
-          <p class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
-            <i class="fa-solid fa-store text-emerald-600"></i>
-            TITIK TOKO / COD
-          </p>
-          <p id="uiStoreAddress" class="text-[13px] text-slate-700 font-medium">
-            Yogyakarta (Info lokasi lengkap via Google Maps)
-          </p>
-        </div>
-        <a id="uiHeroMaps" href="https://maps.app.goo.gl/KAhfjcy88hb5CiVr8?g_st=ic" target="_blank" rel="noopener"
-           class="w-full py-2.5 px-4 rounded-xl bg-white border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center justify-center gap-2 hover:bg-emerald-50 transition shadow-xs">
-          <i class="fa-regular fa-paper-plane"></i>
-          <span>Buka Google Maps</span>
-        </a>
-      </div>
+
     </section>
 
     <!-- Filter Merek, Kondisi & Urutkan -->
@@ -760,13 +748,15 @@
       document.title = settings.store_name || DEFAULT_SETTINGS.store_name;
       document.getElementById("uiStoreSubtitle").textContent = settings.store_subtitle || DEFAULT_SETTINGS.store_subtitle;
       document.getElementById("uiHeroBadge").textContent = settings.hero_badge || DEFAULT_SETTINGS.hero_badge;
-      document.getElementById("uiStoreAddress").textContent = settings.store_address || DEFAULT_SETTINGS.store_address;
+      const addrEl = document.getElementById("uiStoreAddress");
+      if (addrEl) addrEl.textContent = settings.store_address || DEFAULT_SETTINGS.store_address;
       document.getElementById("uiCartStoreTitle").textContent = "Lokasi " + (settings.store_name || DEFAULT_SETTINGS.store_name);
       document.getElementById("uiTransferNote").textContent = settings.transfer_note || DEFAULT_SETTINGS.transfer_note;
 
       const mapUrl = settings.maps_url || DEFAULT_SETTINGS.maps_url;
       document.getElementById("uiHeaderMaps").href = mapUrl;
-      document.getElementById("uiHeroMaps").href = mapUrl;
+      const heroMapsEl = document.getElementById("uiHeroMaps");
+      if (heroMapsEl) heroMapsEl.href = mapUrl;
       document.getElementById("uiCartMaps").href = mapUrl;
     }
 
